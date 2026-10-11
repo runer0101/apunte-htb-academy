@@ -372,8 +372,14 @@ h1{font-size:clamp(28px,5.2vw,42px);font-weight:600;letter-spacing:-.028em;line-
 .uses{
   display:flex;flex-wrap:wrap;gap:1px;background:var(--line);
   border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  align-items:stretch;
 }
-.use{background:var(--surface);padding:20px;flex:1 1 200px}
+.use{
+  background:var(--surface);padding:20px;flex:1 1 200px;
+  min-width:0;          /* permite que el flex encoja la tarjeta bajo el min-content del texto */
+  display:flex;flex-direction:column;
+}
+.use > p{margin-top:auto}  /* empuja el párrafo al fondo para alinear con tarjetas largas */
 .use .ic{color:var(--accent);display:block;margin-bottom:10px}
 .use p{font-size:14px;color:var(--muted);line-height:1.55}
 .use p b{color:var(--ink);font-weight:600}
