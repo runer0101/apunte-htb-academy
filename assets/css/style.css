@@ -237,9 +237,21 @@ h1{font-size:clamp(28px,5.2vw,42px);font-weight:600;letter-spacing:-.028em;line-
 .track-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .track-h .tt{font-weight:600;font-size:14.5px}
 .track-h .tn{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted)}
-.track-bar{height:8px;border-radius:5px;background:var(--line-soft);margin-top:13px;overflow:hidden;display:flex;gap:3px}
-.track-bar i{height:100%;border-radius:5px;background:var(--accent);opacity:.85}
+.track-bar{height:8px;border-radius:5px;background:var(--line-soft);margin-top:13px;overflow:hidden;display:flex;gap:3px;position:relative}
+.track-bar i{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#58d9ad));opacity:.9;position:relative}
+.track-bar i::after{             /* sheen pasajero sobre el progreso del módulo */
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,#fff 35%,transparent),transparent);
+  background-size:200% 100%;background-position:200% 0;
+  animation:track-sheen 4.5s ease-in-out infinite;
+  opacity:.65;
+}
+@keyframes track-sheen{
+  0%,100%{background-position:200% 0}
+  55%{background-position:-100% 0}
+}
 .track-bar i.todo{background:var(--line);opacity:1}
+.track-bar i.todo::after{display:none}
 .track-legend{margin-top:11px;font-size:12.5px;color:var(--faint)}
 
 /* ---------- 6. Índice (TOC) ---------- */
@@ -249,9 +261,16 @@ h1{font-size:clamp(28px,5.2vw,42px);font-weight:600;letter-spacing:-.028em;line-
 }
 .toc-item{
   background:var(--surface);padding:18px 20px;display:block;color:inherit;
-  transition:background .18s;
+  transition:background .18s,transform .18s;
+  position:relative;
 }
-.toc-item:hover{background:var(--surface-2);text-decoration:none}
+.toc-item::after{                /* chevron discreto que aparece en hover */
+  content:"›";position:absolute;right:14px;top:50%;transform:translate(8px,-50%);
+  color:var(--accent);font-size:22px;font-weight:400;line-height:1;
+  opacity:0;transition:transform .2s,opacity .2s;
+}
+.toc-item:hover{background:var(--surface-2);text-decoration:none;transform:translateX(-2px)}
+.toc-item:hover::after{opacity:.75;transform:translate(0,-50%)}
 .toc-item .tn{
   font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent-ink);
   background:var(--accent-soft);border:1px solid var(--accent-line);
@@ -331,10 +350,16 @@ h1{font-size:clamp(28px,5.2vw,42px);font-weight:600;letter-spacing:-.028em;line-
 .modcard .link-arrow::before{width:8px;height:8px}
 .section-position{
   color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:12px;
-  white-space:nowrap;text-align:center;padding:8px 11px;border:1px solid var(--line);
-  border-radius:999px;background:var(--surface-2);box-shadow:var(--shadow-sm);
+  white-space:nowrap;text-align:center;padding:8px 13px;border:1px solid var(--line);
+  border-radius:999px;background:linear-gradient(180deg,var(--surface),var(--surface-2));
+  box-shadow:var(--shadow-sm);
+  display:inline-flex;align-items:center;gap:7px;
 }
 .section-position span{color:var(--faint);padding:0 3px}
+.section-position::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);
+}
 .section-pager-btn.is-disabled{opacity:.55;cursor:default;box-shadow:none}
 .section-pager-btn.is-disabled:hover{border-color:var(--line);background:var(--surface);color:var(--muted);transform:none}
 .section-pager-btn.is-disabled b{color:var(--muted)}
@@ -435,9 +460,10 @@ h1{font-size:clamp(28px,5.2vw,42px);font-weight:600;letter-spacing:-.028em;line-
 .terminal-caption{margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:600}
 .terminal-inline{margin-top:12px;box-shadow:none}
 .terminal-inline .terminal-body{padding:10px 12px;font-size:11px;line-height:1.55}
-.pill-action{color:var(--accent-ink);text-decoration:none;transition:transform .2s ease,background .2s ease}
-.pill-action:hover{transform:translateY(-1px);background:var(--accent-soft)}
-.pill-action span{font-size:14px}
+.pill-action{color:var(--accent-ink);text-decoration:none;transition:transform .2s ease,background .2s ease,border-color .2s ease;border-color:var(--accent-line);background:var(--accent-soft);font-weight:500}
+.pill-action:hover{transform:translateY(-1px);background:var(--accent-soft);border-color:var(--accent);box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 18%,transparent)}
+.pill-action:hover span{transform:translateY(2px)}
+.pill-action span{display:inline-block;transition:transform .2s ease;font-size:14px;line-height:1}
 .analysis-phases{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .analysis-phase{position:relative;padding:16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow-sm)}
 .phase-number{display:grid;place-items:center;width:28px;height:28px;margin-bottom:13px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font:600 11px 'JetBrains Mono',monospace}
@@ -812,10 +838,14 @@ td code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(-
 .qb{
   padding:18px 20px;background:var(--surface);
   border:1px solid var(--line);border-radius:13px;
-  transition:border-color .2s,box-shadow .2s,transform .2s;
+  transition:border-color .2s,box-shadow .2s,transform .2s,background .2s;
 }
 .qb+.qb{margin-top:10px}
-.qb:hover{border-color:var(--accent-line)}
+.qb:hover{
+  border-color:var(--accent-line);
+  background:color-mix(in srgb,var(--accent-soft) 30%,var(--surface));
+  box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 10%,transparent);
+}
 .qb.copy-success{
   border-color:var(--accent);
   animation:copy-card-glow 1.6s ease-out;
@@ -1064,6 +1094,12 @@ footer{margin-top:80px;padding-top:26px;border-top:1px solid var(--line)}
   width:clamp(72px,8vw,110px);height:clamp(72px,8vw,110px);border-radius:50%;
   background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%);
   opacity:.85;pointer-events:none;
+}
+.hero::before{          /* acento secundario en la esquina inferior izquierda */
+  content:"";position:absolute;left:-32px;bottom:-32px;
+  width:clamp(110px,12vw,170px);height:clamp(110px,12vw,170px);border-radius:50%;
+  background:radial-gradient(circle at 70% 70%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%);
+  opacity:.6;pointer-events:none;
 }
 .hero h1,.hero .lede,.hero .eyebrow,.hero .gprog,.hero .hero-meta,.hero .track{position:relative;z-index:1}
 .hero h1{max-width:18ch}
