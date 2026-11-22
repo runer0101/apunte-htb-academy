@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Máscaras de Subred y Subnetting — Introduction to Networking — Apunte HTB Academy</title>
+<meta name="description" content="Sección 6 de 15 del módulo Introduction to Networking de HTB Academy: Cálculo de subredes con notación CIDR, hosts utilizables y determinación de direcciones de red y broadcast.">
+<meta name="author" content="apunte-htb-academy">
+<meta name="theme-color" content="#f5f8f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body data-module="net" data-question-offset="15">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+      HTB Academy <span class="bs">NET</span>
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Secciones">
+      <a href="intro-to-networking-seccion-1.html">Sección 1</a><a href="intro-to-networking-seccion-2.html">Sección 2</a><a href="intro-to-networking-seccion-3.html">Sección 3</a><a href="intro-to-networking-seccion-4.html">Sección 4</a><a href="intro-to-networking-seccion-5.html">Sección 5</a><a href="intro-to-networking-seccion-6.html" aria-current="page">Sección 6</a><a href="intro-to-networking-seccion-7.html">Sección 7</a>
+    </nav>
+    <div class="tools">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+        <span class="theme-label">Oscuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="contenido">
+  <div class="hero">
+    <div class="eyebrow">HTB Academy · Introduction to Networking</div>
+    <h1>Máscaras de Subred y Subnetting</h1>
+    <p class="lede">Cálculo de subredes con notación CIDR, hosts utilizables y determinación de direcciones de red y broadcast.</p>
+    <div class="hero-meta"><span class="pill"><b>Sección 6</b> de 15</span><span class="pill">CIDR</span><span class="pill">Máscara de red</span><span class="pill">Cálculo de hosts</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span aria-hidden="true">↓</span></a></div>
+    <div class="track">
+      <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">6 / 15 secciones</span></div>
+      <div class="track-bar" role="img" aria-label="Sección 6 de 15"><i style="width:40.0%"></i></div>
+      <div class="track-legend">Sección 6 de 15 del módulo NET — Máscaras de Subred y Subnetting (3 preguntas).</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidenav" aria-label="Navegación del módulo">
+      <a class="sn-back" href="../index.html">← Todos los módulos</a>
+      <div class="sn-title">Secciones del módulo</div>
+      <ol>
+        <li><a href="intro-to-networking-seccion-1.html"><span class="n">1</span><span class="t">Redes y Topologías de Red</span></a></li><li><a href="intro-to-networking-seccion-2.html"><span class="n">2</span><span class="t">El Modelo OSI (Capas 1-4)</span></a></li><li><a href="intro-to-networking-seccion-3.html"><span class="n">3</span><span class="t">El Modelo OSI (Capas 5-7)</span></a></li><li><a href="intro-to-networking-seccion-4.html"><span class="n">4</span><span class="t">Modelo TCP/IP y Encapsulación</span></a></li><li><a href="intro-to-networking-seccion-5.html"><span class="n">5</span><span class="t">Direccionamiento IPv4 y Clases</span></a></li><li><a href="intro-to-networking-seccion-6.html" class="on" aria-current="page"><span class="n">6</span><span class="t">Máscaras de Subred y Subnetting</span></a></li><li><a href="intro-to-networking-seccion-7.html"><span class="n">7</span><span class="t">Direccionamiento IPv6</span></a></li><li><a href="intro-to-networking-seccion-8.html"><span class="n">8</span><span class="t">Direccionamiento MAC y Capa de Enlace</span></a></li><li><a href="intro-to-networking-seccion-9.html"><span class="n">9</span><span class="t">Protocolo ARP (Address Resolution)</span></a></li><li><a href="intro-to-networking-seccion-10.html"><span class="n">10</span><span class="t">Protocolo de Transporte TCP</span></a></li><li><a href="intro-to-networking-seccion-11.html"><span class="n">11</span><span class="t">Protocolo de Transporte UDP</span></a></li><li><a href="intro-to-networking-seccion-12.html"><span class="n">12</span><span class="t">Puertos y Sockets de Red</span></a></li><li><a href="intro-to-networking-seccion-13.html"><span class="n">13</span><span class="t">Servicios de Red: DNS y DHCP</span></a></li><li><a href="intro-to-networking-seccion-14.html"><span class="n">14</span><span class="t">Enrutamiento y Conmutación</span></a></li><li><a href="intro-to-networking-seccion-15.html"><span class="n">15</span><span class="t">Seguridad en Redes y Evaluación Práctica</span></a></li>
+      </ol>
+      <div class="sn-foot">Sección actual: <b>6 / 15</b></div>
+    </aside>
+
+    <div>
+      <div class="part" id="sec6">Sección 6 <span>Máscaras de Subred y Subnetting</span></div>
+      <section><h2>Cómo funciona el cálculo de subredes</h2><p class="sub">La máscara de subred indica qué parte de la IP identifica a la red y qué parte a los hosts individuales mediante una operación AND lógica.</p><div class="uses"><div class="use"><span class="ic">/24</span><p><b>Máscara 255.255.255.0.</b> 24 bits de red, 8 bits de host = 256 IPs totales (254 utilizables).</p></div><div class="use"><span class="ic">/27</span><p><b>Máscara 255.255.255.224.</b> Salto de bloque de 32 IPs ($256-224 = 32$). 30 hosts utilizables.</p></div><div class="use"><span class="ic">/28</span><p><b>Máscara 255.255.255.240.</b> Salto de bloque de 16 IPs. 14 hosts utilizables.</p></div></div></section>
+      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q6-1">
+  <div class="qtop"><span class="qnum">Q1</span></div>
+  <p class="qen" lang="en">What is the default subnet mask for a /24 network in decimal notation?</p>
+  <p class="qes">¿Cuál es la máscara de subred por defecto para una red /24 en notación decimal?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">255.255.255.0</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Un prefijo <code>/24</code> significa que los primeros 24 bits están puestos a 1: <code>11111111.11111111.11111111.00000000</code>, lo que en decimal corresponde exactamente a <b>255.255.255.0</b>.</div></div>
+</div><div class="qb" id="q6-2">
+  <div class="qtop"><span class="qnum">Q2</span></div>
+  <p class="qen" lang="en">How many usable host addresses are available in a /28 subnet?</p>
+  <p class="qes">¿Cuántas direcciones de host utilizables hay disponibles en una subred /28?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">14</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Una subred /28 dispone de $32 - 28 = 4$ bits para hosts. Total de IPs: $2^4 = 16$. Restando la dirección de red (la primera) y la de broadcast (la última), quedan <b>14 hosts utilizables</b>.</div></div>
+</div><div class="qb" id="q6-3">
+  <div class="qtop"><span class="qnum">Q3</span></div>
+  <p class="qen" lang="en">For the IP 192.168.1.50/26, what is the network address?</p>
+  <p class="qes">Para la IP 192.168.1.50/26, ¿cuál es la dirección de red?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">192.168.1.0</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Con /26 la máscara es 255.255.255.192. El salto de bloque es $256 - 192 = 64$. Los rangos son 0-63, 64-127, etc. Como .50 cae en el primer bloque (0-63), la dirección de red es <b>192.168.1.0</b> (y el broadcast es 192.168.1.63).</div></div>
+</div></section>
+      <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-5.html"><span class="pager-arrow icon-prev" aria-hidden="true"></span><span><small>Anterior sección</small><b>Sección 5</b></span></a><span class="section-position">6 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-7.html"><span><small>Siguiente sección</small><b>Sección 7</b></span><span class="pager-arrow icon-next" aria-hidden="true"></span></a></nav>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

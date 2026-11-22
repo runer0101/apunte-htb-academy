@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Protocolo de Transporte UDP — Introduction to Networking — Apunte HTB Academy</title>
+<meta name="description" content="Sección 11 de 15 del módulo Introduction to Networking de HTB Academy: Transporte ligero sin conexión: cabecera mínima de 8 bytes, baja latencia y casos de uso en tiempo real.">
+<meta name="author" content="apunte-htb-academy">
+<meta name="theme-color" content="#f5f8f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body data-module="net" data-question-offset="30">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+      HTB Academy <span class="bs">NET</span>
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Secciones">
+      <a href="intro-to-networking-seccion-1.html">Sección 1</a><a href="intro-to-networking-seccion-2.html">Sección 2</a><a href="intro-to-networking-seccion-3.html">Sección 3</a><a href="intro-to-networking-seccion-4.html">Sección 4</a><a href="intro-to-networking-seccion-5.html">Sección 5</a><a href="intro-to-networking-seccion-6.html">Sección 6</a><a href="intro-to-networking-seccion-7.html">Sección 7</a>
+    </nav>
+    <div class="tools">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+        <span class="theme-label">Oscuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="contenido">
+  <div class="hero">
+    <div class="eyebrow">HTB Academy · Introduction to Networking</div>
+    <h1>Protocolo de Transporte UDP</h1>
+    <p class="lede">Transporte ligero sin conexión: cabecera mínima de 8 bytes, baja latencia y casos de uso en tiempo real.</p>
+    <div class="hero-meta"><span class="pill"><b>Sección 11</b> de 15</span><span class="pill">UDP</span><span class="pill">Sin conexión</span><span class="pill">Baja latencia</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span aria-hidden="true">↓</span></a></div>
+    <div class="track">
+      <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">11 / 15 secciones</span></div>
+      <div class="track-bar" role="img" aria-label="Sección 11 de 15"><i style="width:73.3%"></i></div>
+      <div class="track-legend">Sección 11 de 15 del módulo NET — Protocolo de Transporte UDP (3 preguntas).</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidenav" aria-label="Navegación del módulo">
+      <a class="sn-back" href="../index.html">← Todos los módulos</a>
+      <div class="sn-title">Secciones del módulo</div>
+      <ol>
+        <li><a href="intro-to-networking-seccion-1.html"><span class="n">1</span><span class="t">Redes y Topologías de Red</span></a></li><li><a href="intro-to-networking-seccion-2.html"><span class="n">2</span><span class="t">El Modelo OSI (Capas 1-4)</span></a></li><li><a href="intro-to-networking-seccion-3.html"><span class="n">3</span><span class="t">El Modelo OSI (Capas 5-7)</span></a></li><li><a href="intro-to-networking-seccion-4.html"><span class="n">4</span><span class="t">Modelo TCP/IP y Encapsulación</span></a></li><li><a href="intro-to-networking-seccion-5.html"><span class="n">5</span><span class="t">Direccionamiento IPv4 y Clases</span></a></li><li><a href="intro-to-networking-seccion-6.html"><span class="n">6</span><span class="t">Máscaras de Subred y Subnetting</span></a></li><li><a href="intro-to-networking-seccion-7.html"><span class="n">7</span><span class="t">Direccionamiento IPv6</span></a></li><li><a href="intro-to-networking-seccion-8.html"><span class="n">8</span><span class="t">Direccionamiento MAC y Capa de Enlace</span></a></li><li><a href="intro-to-networking-seccion-9.html"><span class="n">9</span><span class="t">Protocolo ARP (Address Resolution)</span></a></li><li><a href="intro-to-networking-seccion-10.html"><span class="n">10</span><span class="t">Protocolo de Transporte TCP</span></a></li><li><a href="intro-to-networking-seccion-11.html" class="on" aria-current="page"><span class="n">11</span><span class="t">Protocolo de Transporte UDP</span></a></li><li><a href="intro-to-networking-seccion-12.html"><span class="n">12</span><span class="t">Puertos y Sockets de Red</span></a></li><li><a href="intro-to-networking-seccion-13.html"><span class="n">13</span><span class="t">Servicios de Red: DNS y DHCP</span></a></li><li><a href="intro-to-networking-seccion-14.html"><span class="n">14</span><span class="t">Enrutamiento y Conmutación</span></a></li><li><a href="intro-to-networking-seccion-15.html"><span class="n">15</span><span class="t">Seguridad en Redes y Evaluación Práctica</span></a></li>
+      </ol>
+      <div class="sn-foot">Sección actual: <b>11 / 15</b></div>
+    </aside>
+
+    <div>
+      <div class="part" id="sec11">Sección 11 <span>Protocolo de Transporte UDP</span></div>
+      <section><h2>UDP: velocidad frente a confiabilidad</h2><p class="sub">A diferencia de TCP, UDP envía datagramas directamente sin verificar si el receptor está listo o si el paquete llegó.</p><div class="uses"><div class="use"><span class="ic">8B</span><p><b>Cabecera ligera.</b> Solo 8 bytes: puerto origen (2B), puerto destino (2B), longitud (2B) y checksum (2B).</p></div><div class="use"><span class="ic">RT</span><p><b>Tiempo real.</b> Ideal para streaming de voz/vídeo (VoIP) y juegos online donde un paquete perdido es preferible a un retraso de retransmisión.</p></div><div class="use"><span class="ic">DNS</span><p><b>Consultas rápidas.</b> Protocolos como DNS y DHCP emplean UDP por su inmediatez.</p></div></div></section>
+      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q11-1">
+  <div class="qtop"><span class="qnum">Q1</span></div>
+  <p class="qen" lang="en">What size is the standard UDP header in bytes?</p>
+  <p class="qes">¿De qué tamaño en bytes es la cabecera estándar de UDP?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">8</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">La cabecera de UDP consta únicamente de cuatro campos de 16 bits (2 bytes cada uno), sumando exactamente <b>8 bytes</b> de sobrecarga.</div></div>
+</div><div class="qb" id="q11-2">
+  <div class="qtop"><span class="qnum">Q2</span></div>
+  <p class="qen" lang="en">Which transport protocol is preferred for real-time applications where low latency is critical?</p>
+  <p class="qes">¿Qué protocolo de transporte se prefiere para aplicaciones en tiempo real donde la baja latencia es crítica?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">UDP</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b>UDP</b> es el protocolo preferido para aplicaciones sensibles al retardo (VoIP, videojuegos, transmisiones en directo) porque no sufre las pausas del handshake ni retransmisiones de TCP.</div></div>
+</div><div class="qb" id="q11-3">
+  <div class="qtop"><span class="qnum">Q3</span></div>
+  <p class="qen" lang="en">True or False: UDP verifies that packets have arrived at the destination before sending more data.</p>
+  <p class="qes">Verdadero o falso: UDP verifica que los paquetes hayan llegado a destino antes de enviar más datos.</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">False</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Es <b>False</b>. UDP es un protocolo 'fire-and-forget' (sin conexión ni acuses de recibo); no mantiene estado ni comprueba la recepción.</div></div>
+</div></section>
+      <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-10.html"><span class="pager-arrow icon-prev" aria-hidden="true"></span><span><small>Anterior sección</small><b>Sección 10</b></span></a><span class="section-position">11 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-12.html"><span><small>Siguiente sección</small><b>Sección 12</b></span><span class="pager-arrow icon-next" aria-hidden="true"></span></a></nav>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>El Modelo OSI (Capas 5-7) — Introduction to Networking — Apunte HTB Academy</title>
+<meta name="description" content="Sección 3 de 15 del módulo Introduction to Networking de HTB Academy: Las capas superiores del modelo OSI: Sesión, Presentación y Aplicación, responsables de la interacción con el software del usuario.">
+<meta name="author" content="apunte-htb-academy">
+<meta name="theme-color" content="#f5f8f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body data-module="net" data-question-offset="6">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+      HTB Academy <span class="bs">NET</span>
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Secciones">
+      <a href="intro-to-networking-seccion-1.html">Sección 1</a><a href="intro-to-networking-seccion-2.html">Sección 2</a><a href="intro-to-networking-seccion-3.html" aria-current="page">Sección 3</a><a href="intro-to-networking-seccion-4.html">Sección 4</a><a href="intro-to-networking-seccion-5.html">Sección 5</a><a href="intro-to-networking-seccion-6.html">Sección 6</a><a href="intro-to-networking-seccion-7.html">Sección 7</a>
+    </nav>
+    <div class="tools">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+        <span class="theme-label">Oscuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="contenido">
+  <div class="hero">
+    <div class="eyebrow">HTB Academy · Introduction to Networking</div>
+    <h1>El Modelo OSI (Capas 5-7)</h1>
+    <p class="lede">Las capas superiores del modelo OSI: Sesión, Presentación y Aplicación, responsables de la interacción con el software del usuario.</p>
+    <div class="hero-meta"><span class="pill"><b>Sección 3</b> de 15</span><span class="pill">Sesión</span><span class="pill">Presentación</span><span class="pill">Aplicación</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span aria-hidden="true">↓</span></a></div>
+    <div class="track">
+      <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">3 / 15 secciones</span></div>
+      <div class="track-bar" role="img" aria-label="Sección 3 de 15"><i style="width:20.0%"></i></div>
+      <div class="track-legend">Sección 3 de 15 del módulo NET — El Modelo OSI (Capas 5-7) (3 preguntas).</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidenav" aria-label="Navegación del módulo">
+      <a class="sn-back" href="../index.html">← Todos los módulos</a>
+      <div class="sn-title">Secciones del módulo</div>
+      <ol>
+        <li><a href="intro-to-networking-seccion-1.html"><span class="n">1</span><span class="t">Redes y Topologías de Red</span></a></li><li><a href="intro-to-networking-seccion-2.html"><span class="n">2</span><span class="t">El Modelo OSI (Capas 1-4)</span></a></li><li><a href="intro-to-networking-seccion-3.html" class="on" aria-current="page"><span class="n">3</span><span class="t">El Modelo OSI (Capas 5-7)</span></a></li><li><a href="intro-to-networking-seccion-4.html"><span class="n">4</span><span class="t">Modelo TCP/IP y Encapsulación</span></a></li><li><a href="intro-to-networking-seccion-5.html"><span class="n">5</span><span class="t">Direccionamiento IPv4 y Clases</span></a></li><li><a href="intro-to-networking-seccion-6.html"><span class="n">6</span><span class="t">Máscaras de Subred y Subnetting</span></a></li><li><a href="intro-to-networking-seccion-7.html"><span class="n">7</span><span class="t">Direccionamiento IPv6</span></a></li><li><a href="intro-to-networking-seccion-8.html"><span class="n">8</span><span class="t">Direccionamiento MAC y Capa de Enlace</span></a></li><li><a href="intro-to-networking-seccion-9.html"><span class="n">9</span><span class="t">Protocolo ARP (Address Resolution)</span></a></li><li><a href="intro-to-networking-seccion-10.html"><span class="n">10</span><span class="t">Protocolo de Transporte TCP</span></a></li><li><a href="intro-to-networking-seccion-11.html"><span class="n">11</span><span class="t">Protocolo de Transporte UDP</span></a></li><li><a href="intro-to-networking-seccion-12.html"><span class="n">12</span><span class="t">Puertos y Sockets de Red</span></a></li><li><a href="intro-to-networking-seccion-13.html"><span class="n">13</span><span class="t">Servicios de Red: DNS y DHCP</span></a></li><li><a href="intro-to-networking-seccion-14.html"><span class="n">14</span><span class="t">Enrutamiento y Conmutación</span></a></li><li><a href="intro-to-networking-seccion-15.html"><span class="n">15</span><span class="t">Seguridad en Redes y Evaluación Práctica</span></a></li>
+      </ol>
+      <div class="sn-foot">Sección actual: <b>3 / 15</b></div>
+    </aside>
+
+    <div>
+      <div class="part" id="sec3">Sección 3 <span>El Modelo OSI (Capas 5-7)</span></div>
+      <section><h2>Las tres capas de software y usuario</h2><p class="sub">A diferencia de las capas de transporte de red, las capas 5 a 7 se ejecutan principalmente en el espacio de usuario o librerías de aplicación del sistema operativo.</p><div class="uses"><div class="use"><span class="ic">L5</span><p><b>Capa de Sesión (Session).</b> Apertura, mantenimiento, sincronización (checkpoints) y terminación de sesiones de comunicación entre programas (RPC, SMB, NetBIOS).</p></div><div class="use"><span class="ic">L6</span><p><b>Capa de Presentación (Presentation).</b> Formateo, compresión de datos, codificación de caracteres (ASCII, Unicode) y cifrado/descifrado criptográfico (TLS/SSL).</p></div><div class="use"><span class="ic">L7</span><p><b>Capa de Aplicación (Application).</b> Interfaz directa con los protocolos que consumen los programas cliente (HTTP, HTTPS, SSH, DNS, SMTP, FTP).</p></div></div></section>
+      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q3-1">
+  <div class="qtop"><span class="qnum">Q1</span></div>
+  <p class="qen" lang="en">Which OSI layer handles data encryption, decryption, and character code translation?</p>
+  <p class="qes">¿Qué capa del modelo OSI gestiona el cifrado, descifrado y la traducción de códigos de caracteres?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Presentation</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">La <b>Capa de Presentación (Presentation layer, Capa 6)</b> asegura que los datos sean legibles por el sistema receptor, manejando el formateo sintáctico (JPEG, GIF, ASCII), la compresión y la seguridad criptográfica (cifrado TLS).</div></div>
+</div><div class="qb" id="q3-2">
+  <div class="qtop"><span class="qnum">Q2</span></div>
+  <p class="qen" lang="en">Which OSI layer provides network services directly to software applications like web browsers?</p>
+  <p class="qes">¿Qué capa del modelo OSI proporciona servicios de red directamente a aplicaciones como navegadores web?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Application</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">La <b>Capa de Aplicación (Application layer, Capa 7)</b> es el nivel más cercano al usuario final. Proporciona los protocolos mediante los cuales las aplicaciones solicitan datos de la red (HTTP, DNS, SSH, FTP).</div></div>
+</div><div class="qb" id="q3-3">
+  <div class="qtop"><span class="qnum">Q3</span></div>
+  <p class="qen" lang="en">Which layer is responsible for establishing, managing, and terminating sessions between two endpoints?</p>
+  <p class="qes">¿Qué capa es responsable de establecer, gestionar y finalizar sesiones entre dos extremos?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Session</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">La <b>Capa de Sesión (Session layer, Capa 5)</b> coordina el diálogo bidireccional entre aplicaciones, permitiendo reanudar intercambios mediante puntos de control o checkpoints tras una interrupción temporal.</div></div>
+</div></section>
+      <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-2.html"><span class="pager-arrow icon-prev" aria-hidden="true"></span><span><small>Anterior sección</small><b>Sección 2</b></span></a><span class="section-position">3 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-4.html"><span><small>Siguiente sección</small><b>Sección 4</b></span><span class="pager-arrow icon-next" aria-hidden="true"></span></a></nav>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>
