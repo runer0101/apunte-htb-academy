@@ -2,10 +2,10 @@
 
 # apunte-htb-academy
 
-**Apunte en español del módulo _Intro to Network Traffic Analysis_ de HTB Academy.**
+**Portal de estudio y apuntes técnicos en español de los módulos de HTB Academy.**
 
 Cada pregunta del quiz aparece en **inglés**, con su **traducción**, la **respuesta**
-y la **explicación de por qué** esa respuesta es la correcta.
+y la **explicación técnica detallada de por qué** esa respuesta es la correcta.
 
 [Ver la página](https://runer0101.github.io/apunte-htb-academy/) · [Ver el código](.)
 
@@ -15,29 +15,82 @@ y la **explicación de por qué** esa respuesta es la correcta.
 
 ## Qué es esto
 
-Un cuaderno de estudio construido para acompañar el módulo **Intro to Network Traffic
-Analysis** de HTB Academy (15 secciones). La idea que organiza todo el contenido es una:
+Un cuaderno y portal de estudio interactivo construido para acompañar los módulos de **HTB Academy**. La filosofía central que organiza el aprendizaje es:
 
-> Para detectar algo raro necesitas primero saber qué es lo normal.
+> Para detectar algo anómalo o vulnerable, primero necesitas entender a fondo cómo funciona el estándar y qué es lo normal.
 
-Por eso el módulo empieza —y este apunte también— estableciendo una **línea base** de
-tráfico, y todo lo demás (BPF, TCP/IP, protocolos de aplicación) se explica en función de
-detectar la desviación respecto a esa referencia.
+Cada tema cuenta con desgloses teóricos de protocolos, comandos de terminal reproducibles (`tshark`, `tcpdump`, `openssl`, `ip`, `macchanger`), diagramas y un bloque de preguntas de autoevaluación enfocado en el razonamiento técnico.
 
-### Estado actual
+### Estado actual de los módulos
 
-| | |
-|---|---|
-| Progreso del módulo | **3 de 15 secciones** (20 %) |
-| Preguntas documentadas | **17** (9 en la sección 2 · 8 en la sección 3) |
-| Secciones sin quiz | 1 (la sección 1 es solo teoría) |
-
-| Sección | Tema | Apartados | Preguntas |
+| Módulo | Secciones | Preguntas | Estado |
 |---|---|---|---|
-| 1 | Fundamentos de NTA | 6 | — |
-| 2 | Manual básico: capas 1-4 | 6 | 9 |
-| 3 | Manual básico: capas 5-7 | 4 | 8 |
-| 4-15 | *Pendiente* | — | — |
+| **Intro to Network Traffic Analysis (NTA)** | **15 de 15** | **58** | **Completado (100 %)** |
+| **Introduction to Cyber Security (ICS)** | **15 de 15** | **45** | **Completado (100 %)** |
+| **Introduction to Networking (NET)** | **15 de 15** | **45** | **Completado (100 %)** |
+| **Penetration Testing (PT)** | 0 de 15 | 0 | *Próximamente* |
+| **Totales globales** | **45 de 60** | **148** | **75 % global** |
+
+---
+
+### Temario detallado por módulo
+
+#### 1. Intro to Network Traffic Analysis (NTA)
+| Sec | Tema | Enfoque | Preguntas |
+|---|---|---|---|
+| 1 | Fundamentos de NTA | Concepto, línea base e impacto | — |
+| 2 | Manual básico: Capas 1-4 | Encapsulación, PDU, direccionamiento L2/L3 | 9 |
+| 3 | Manual básico: Capas 5-7 | Protocolos de aplicación: HTTP, HTTPS, FTP | 8 |
+| 4 | El proceso de análisis | Flujo de trabajo, visibilidad y permisos | — |
+| 5 | Analysis in Practice | Ciclo de análisis y formulación de preguntas | — |
+| 6 | Tcpdump Fundamentals | Switches esenciales, CLI y buffers | 7 |
+| 7 | Fundamentals Lab | Práctica de captura en interfaces locales | 9 |
+| 8 | Packet Filtering | Sintaxis BPF (primitivas y operadores) | 3 |
+| 9 | Capture y display filters | Metodología de interrogación de tráfico | 2 |
+| 10 | Analysis with Wireshark | Interfaz gráfica, paneles y sincronización | 6 |
+| 11 | Familiarity With Wireshark | Extracción de streams y objetos web | 3 |
+| 12 | Wireshark Advanced Usage | Estadísticas, Protocol Hierarchy y Expert Info | 5 |
+| 13 | Packet Inception | Disección profunda de payloads y credenciales | 2 |
+| 14 | Traffic Analysis Workflow | Laboratorio guiado de incidente y triage | 3 |
+| 15 | Decrypting RDP Connections | Descifrado TLS con clave privada RSA | 1 |
+
+#### 2. Introduction to Networking (NET)
+| Sec | Tema | Enfoque | Preguntas |
+|---|---|---|---|
+| 1 | Redes y Topologías | LAN/WAN/MAN, topologías estrella, malla y bus | 3 |
+| 2 | Modelo OSI (Capas 1-4) | Física, Enlace, Red y Transporte (PDUs) | 3 |
+| 3 | Modelo OSI (Capas 5-7) | Sesión, Presentación y Aplicación | 3 |
+| 4 | Modelo TCP/IP y Encapsulación | Arquitectura de 4 capas y flujo de datos | 3 |
+| 5 | Direccionamiento IPv4 y Clases | Estructura de 32 bits y rangos privados RFC 1918 | 3 |
+| 6 | Máscaras de Subred y Subnetting | CIDR, saltos de bloque y cálculo de hosts | 3 |
+| 7 | Direccionamiento IPv6 | 128 bits, reglas de compresión :: y link-local | 3 |
+| 8 | Direccionamiento MAC | 48 bits, OUI del fabricante y suplantación | 3 |
+| 9 | Protocolo ARP | Mapeo IP a MAC, broadcast y ARP spoofing | 3 |
+| 10 | Protocolo TCP | Handshake 3 vías (SYN/ACK), flags y confiabilidad | 3 |
+| 11 | Protocolo UDP | Datagramas ligeros de 8 bytes y baja latencia | 3 |
+| 12 | Puertos y Sockets | Rangos Well-Known (0-1023), efímeros y sockets | 3 |
+| 13 | Servicios DNS y DHCP | Registros A/AAAA/CNAME y proceso DORA | 3 |
+| 14 | Enrutamiento y Conmutación | Switches L2 vs Routers L3 y Default Gateway | 3 |
+| 15 | Seguridad en Redes y Evaluación | Firewalls stateful, NAT/PAT y VPNs | 3 |
+
+#### 3. Introduction to Cyber Security (ICS)
+| Sec | Tema | Enfoque | Preguntas |
+|---|---|---|---|
+| 1 | Tríada CIA y Principios | Confidencialidad, Integridad, Disponibilidad | 3 |
+| 2 | Modelo AAA | Autenticación, Autorización y Auditoría (MFA) | 3 |
+| 3 | Amenazas y Gestión de Riesgo | Riesgo = Probabilidad × Impacto, mitigación | 3 |
+| 4 | Actores de Amenaza | Script Kiddies, cibercrimen, hacktivistas y APTs | 3 |
+| 5 | Vectores y Malware | Virus, gusanos, troyanos, ransomware, rootkits | 3 |
+| 6 | Ingeniería Social | Phishing, spear phishing, whaling y vishing | 3 |
+| 7 | Defensa en Profundidad | DMZ, firewalls, IDS pasivo frente a IPS activo | 3 |
+| 8 | Seguridad Web (OWASP) | Inyecciones SQL, XSS y Prepared Statements | 3 |
+| 9 | Criptografía | Cifrado simétrico AES vs asimétrico RSA/ECC | 3 |
+| 10 | PKI y TLS | Certificados X.509, CAs y Perfect Forward Secrecy | 3 |
+| 11 | Seguridad en Endpoints | Principio de Menor Privilegio, hardening y EDR | 3 |
+| 12 | Seguridad Cloud | IaaS/PaaS/SaaS y Responsabilidad Compartida | 3 |
+| 13 | Respuesta a Incidentes (IR) | Ciclo de vida NIST SP 800-61 e IoCs | 3 |
+| 14 | Continuidad y Resiliencia | BCP/DRP, métricas RTO/RPO y regla 3-2-1 | 3 |
+| 15 | Roles en Seguridad | Blue Team, Red Team, Purple Team y analista SOC | 3 |
 
 ---
 
@@ -45,183 +98,37 @@ detectar la desviación respecto a esa referencia.
 
 | Acción | Cómo |
 |---|---|
-| **Repaso** | Pulsa **Ocultar respuestas**. Las respuestas se ocultan y se revelan una a una al hacer clic en cada tarjeta. |
-| **Copiar** | El botón `copiar` de cada tarjeta pone la respuesta en el portapapeles, lista para pegarla en el formulario de HTB. |
-| **Progreso** | El botón `dominada` marca cada pregunta como aprendida. El progreso se guarda en `localStorage`, en tu navegador y en ese dispositivo. |
-| **Tema claro/oscuro** | El botón de la luna en la barra superior. Sigue la preferencia del sistema hasta que elijas manualmente. |
-| **Imprimir** | `Ctrl+P` — el CSS de impresión despliega todas las respuestas y oculta los controles. |
-| **Navegar** | `←` y `→` mueven el stepper de encapsulación. |
-
-### Cómo está escrita cada pregunta
-
-Las tarjetas de preguntas usan siempre la misma estructura, pensada para que alguien que
-empieza entienda no solo *qué* responder sino *por qué*:
-
-```
-┌─────────────────────────────────────────────────┐
-│  Q3   Question · Traducción                      │
-│                                                 │
-│  True or False: Routers operate at layer 2...?  │  ← como aparece en HTB
-│  ¿Los routers operan en la capa 2 del OSI?      │  ← en el idioma en que lees
-│                                                 │
-│  Answer                              [False]    │  ← en inglés y sin tildes
-│  ─────────────────────────────────────────────  │
-│  Por qué                                         │
-│  Un router decide mirando la cabecera IP...     │  ← el motivo, no solo la respuesta
-└─────────────────────────────────────────────────┘
-```
+| **Repaso activo** | Pulsa **Ocultar respuestas**. Las soluciones quedan ocultas y se revelan al hacer clic en cada tarjeta (estilo flashcard). |
+| **Copiar** | El botón `copiar` de cada tarjeta coloca la respuesta en el portapapeles en el formato exacto aceptado por HTB. |
+| **Progreso local** | El botón `dominada` guarda el progreso de estudio en `localStorage` del navegador. |
+| **Tema claro / oscuro** | Botón de alternancia en la barra superior. Sigue la preferencia del sistema operativo de forma automática. |
+| **Impresión / PDF** | `Ctrl+P` — hoja de estilos de impresión que despliega todas las respuestas y limpia la interfaz para exportar apuntes limpios. |
 
 ---
 
 ## Estructura del proyecto
 
-```
+```text
 apunte-htb-academy/
-├── index.html              # Todo el contenido de las 3 secciones
+├── index.html                                 # Portal principal y métricas globales
 ├── assets/
-│   ├── css/style.css       # Design tokens, modo oscuro, responsive, impresión
-│   ├── js/app.js           # Stepper NTA, encapsulación, quiz, tema, scrollspy
-│   └── favicon.svg
+│   ├── css/style.css                          # Tokens de diseño, modo oscuro, responsive y animación
+│   ├── js/app.js                              # Lógica de repaso, copiado, steppers y persistencia
+│   └── favicon.svg, fonts/
+├── modulos/                                   # Páginas modulares de cada sección
+│   ├── intro-to-network-traffic-analysis-seccion-[1..15].html
+│   ├── intro-to-networking-seccion-[1..15].html
+│   └── intro-to-cyber-security-seccion-[1..15].html
 ├── .github/workflows/
-│   └── pages.yml           # Publicación automática en GitHub Pages
-├── .nojekyll               # Evita que Jekyll procese los archivos
+│   └── pages.yml                              # Despliegue continuo en GitHub Pages
 ├── README.md
-├── LICENSE
-├── .editorconfig
-└── .gitignore
+└── LICENSE
 ```
 
-**Sin dependencias, sin build, sin framework.** Es HTML, CSS y JavaScript planos: se abre
-`index.html` en el navegador y funciona. Las únicas peticiones externas son las fuentes
-Google Fonts, y si no hay conexión el sitio cae a las tipografías del sistema sin romperse.
-
----
-
-## Añadir una sección nueva
-
-El contenido está pensado para crecer. Para sumar la sección 4 (o la que toque):
-
-1. **Añade el encabezado de sección**, copiando el patrón existente:
-
-   ```html
-   <div class="part" id="sec4">Sección 4 <span>Título de la sección</span></div>
-
-   <section>
-     <h2>Primer apartado</h2>
-     <p class="sub">Explicación del apartado…</p>
-   </section>
-   ```
-
-2. **Registra el enlace** en la barra superior y en el índice, para que no se queden
-   desincronizados:
-
-   ```html
-   <!-- barra superior -->
-   <a href="#sec4">Sección 4</a>
-
-   <!-- índice -->
-   <a class="toc-item" href="#sec4">
-     <span class="tn">Sección 4</span>
-     <span class="tt">Título de la sección</span>
-     <span class="ts">Descripción breve…</span>
-     <span class="tc">N apartados · M preguntas</span>
-   </a>
-   ```
-
-3. **Añade las preguntas** dentro de un `<div class="qblock">`, con el mismo orden
-   Question → Traducción → Answer → Por qué:
-
-   ```html
-   <div class="qb" id="q4-1">
-     <div class="qtop">
-       <span class="qnum">Q1</span>
-       <span class="qlab l-en">Question</span>
-       <span class="qlab l-es">Traducción</span>
-     </div>
-     <p class="qen">…en inglés, tal cual aparece en HTB…</p>
-     <p class="qes">…traducción al español…</p>
-     <div class="row">
-       <span class="qlab l-an">Answer</span>
-       <span class="ans">…respuesta…</span>
-     </div>
-     <div class="why-wrap">
-       <span class="qlab l-wy">Por qué</span>
-       <div class="why">…la explicación de por qué esa respuesta…</div>
-     </div>
-   </div>
-   ```
-
-4. **Actualiza los contadores** que están en tres sitios: el `rbcount` inicial
-   (`0 / 17`), la barra de progreso del módulo (`.track`) y las filas de la tabla de este
-   README.
-
-> **Regla de oro de las respuestas:** van **en inglés**, **sin tildes**, y los números
-> **solos**, sin palabras ni unidades. Algunas preguntas exigen un formato exacto
-> (`MAC-addressing` con guion, `20 21` con espacio) — está anotado en cada caso.
-
----
-
-## Publicarlo
-
-El sitio se publica en GitHub Pages con GitHub Actions: cada `push` a `main` dispara
-`.github/workflows/pages.yml`, que sube el contenido sin ningún paso de build.
-
-```bash
-git add .
-git commit -m "Añade la sección 4 al apunte"
-git push
-```
-
-El sitio queda en <https://runer0101.github.io/apunte-htb-academy/> en unos segundos.
-Puedes seguir el progreso en la pestaña **Actions** del repo, y relanzar el despliegue a
-mano con el botón *Run workflow*.
-
-> **Pages ya está habilitado** en este repositorio con la fuente *GitHub Actions*, así que
-> cada `push` a `main` publica el sitio sin más pasos. Por eso el último run debe salir en
-> verde.
->
-> En un clon o fork nuevo habría que activarlo una sola vez en **Settings → Pages → Build
-> and deployment → Source → GitHub Actions**. Sin ese ajuste el workflow falla con
-> `Resource not accessible by integration`, porque el token del workflow puede publicar
-> en un sitio existente pero no tiene permiso administrativo para crearlo desde cero.
->
-> Ojo: la fuente de Pages y el workflow son excluyentes. Si en algún momento cambias la
-> fuente en *Settings → Pages*, el workflow deja de ejecutarse, y viceversa.
-
----
-
-## Convenciones
-
-- **Idioma:** la interfaz, las explicaciones y los comentarios van en español. Los
-  enunciados y las respuestas del quiz van en inglés, tal cual los pide HTB.
-- **Estilos:** todo pasa por los design tokens del bloque `:root` (y su equivalente
-  `[data-theme="dark"]`). No pongas colores sueltos en el HTML: si añades un color, añádelo
-  como variable para que el modo oscuro siga funcionando.
-- **Interacciones:** vanilla JS en `assets/js/app.js`, agrupadas en funciones `init*()`.
-- **Tipografía:** `Outfit` para texto, `JetBrains Mono` para puertos, IPs, flags y
-  comandos.
-
----
-
-## Sobre el quiz de HTB
-
-El formulario de HTB Academy tiene bugs conocidos: rechaza respuestas que son correctas.
-Si te pasa, la respuesta está en la sección **«Si una respuesta correcta te sale como
-incorrecta»** de la página. Resumen rápido: escríbela a mano en vez de pegarla, sin espacios
-ni punto final, y prueba en minúscula.
+**Sin dependencias, sin bundlers, sin frameworks.** Es HTML5, CSS3 y JavaScript ES6+ planos. Se abre localmente en cualquier navegador o se despliega en segundos en GitHub Pages.
 
 ---
 
 ## Licencia
 
-MIT — ver [LICENSE](LICENSE).
-
-El contenido procede del material del módulo de HTB Academy y de las especificaciones
-públicas citadas (RFC 2616, 2246 y 959, y `pcap-filter(7)`). Este apunte es material de
-estudio no oficial y no está afiliado a Hack The Box.
-
----
-
-<div align="center">
-  <sub>Hecho con HTML, CSS y JavaScript planos. Sin rastreadores, sin cookies, sin dependencias.</sub>
-</div>
+Distribuido bajo licencia MIT. Ver [LICENSE](LICENSE) para más detalles.
