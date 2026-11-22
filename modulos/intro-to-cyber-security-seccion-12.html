@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Seguridad en la Nube y Virtualización — Introduction to Cyber Security — Apunte HTB Academy</title>
+<meta name="description" content="Sección 12 de 15 del módulo Introduction to Cyber Security de HTB Academy: Modelos IaaS, PaaS y SaaS, matriz de responsabilidad compartida y aislamiento de contenedores frente a hipervisores.">
+<meta name="author" content="apunte-htb-academy">
+<meta name="theme-color" content="#f5f8f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body data-module="ics" data-question-offset="33">
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+      HTB Academy <span class="bs">ICS</span>
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Secciones">
+      <a href="intro-to-cyber-security-seccion-1.html">Sección 1</a><a href="intro-to-cyber-security-seccion-2.html">Sección 2</a><a href="intro-to-cyber-security-seccion-3.html">Sección 3</a><a href="intro-to-cyber-security-seccion-4.html">Sección 4</a><a href="intro-to-cyber-security-seccion-5.html">Sección 5</a><a href="intro-to-cyber-security-seccion-6.html">Sección 6</a><a href="intro-to-cyber-security-seccion-7.html">Sección 7</a>
+    </nav>
+    <div class="tools">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </span>
+        <span class="theme-label">Oscuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="contenido">
+  <div class="hero">
+    <div class="eyebrow">HTB Academy · Introduction to Cyber Security</div>
+    <h1>Seguridad en la Nube y Virtualización</h1>
+    <p class="lede">Modelos IaaS, PaaS y SaaS, matriz de responsabilidad compartida y aislamiento de contenedores frente a hipervisores.</p>
+    <div class="hero-meta"><span class="pill"><b>Sección 12</b> de 15</span><span class="pill">Modelo de Responsabilidad Compartida</span><span class="pill">IaaS / PaaS / SaaS</span><span class="pill">Contenedores</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span aria-hidden="true">↓</span></a></div>
+    <div class="track">
+      <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">12 / 15 secciones</span></div>
+      <div class="track-bar" role="img" aria-label="Sección 12 de 15"><i style="width:80.0%"></i></div>
+      <div class="track-legend">Sección 12 de 15 del módulo ICS — Seguridad en la Nube y Virtualización (3 preguntas).</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidenav" aria-label="Navegación del módulo">
+      <a class="sn-back" href="../index.html">← Todos los módulos</a>
+      <div class="sn-title">Secciones del módulo</div>
+      <ol>
+        <li><a href="intro-to-cyber-security-seccion-1.html"><span class="n">1</span><span class="t">Principios Fundamentales y la Tríada CIA</span></a></li><li><a href="intro-to-cyber-security-seccion-2.html"><span class="n">2</span><span class="t">Autenticación, Autorización y Auditoría (AAA)</span></a></li><li><a href="intro-to-cyber-security-seccion-3.html"><span class="n">3</span><span class="t">Amenazas, Vulnerabilidades y Gestión del Riesgo</span></a></li><li><a href="intro-to-cyber-security-seccion-4.html"><span class="n">4</span><span class="t">Actores de Amenaza y Motivaciones</span></a></li><li><a href="intro-to-cyber-security-seccion-5.html"><span class="n">5</span><span class="t">Vectores de Ataque y Malware</span></a></li><li><a href="intro-to-cyber-security-seccion-6.html"><span class="n">6</span><span class="t">Ingeniería Social y el Factor Humano</span></a></li><li><a href="intro-to-cyber-security-seccion-7.html"><span class="n">7</span><span class="t">Seguridad en Redes y Defensa en Profundidad</span></a></li><li><a href="intro-to-cyber-security-seccion-8.html"><span class="n">8</span><span class="t">Seguridad en Aplicaciones y Web (OWASP)</span></a></li><li><a href="intro-to-cyber-security-seccion-9.html"><span class="n">9</span><span class="t">Criptografía y Cifrado de Datos</span></a></li><li><a href="intro-to-cyber-security-seccion-10.html"><span class="n">10</span><span class="t">Infraestructura de Clave Pública (PKI) y TLS</span></a></li><li><a href="intro-to-cyber-security-seccion-11.html"><span class="n">11</span><span class="t">Seguridad en Endpoints y Sistemas Operativos</span></a></li><li><a href="intro-to-cyber-security-seccion-12.html" class="on" aria-current="page"><span class="n">12</span><span class="t">Seguridad en la Nube y Virtualización</span></a></li><li><a href="intro-to-cyber-security-seccion-13.html"><span class="n">13</span><span class="t">Gestión y Respuesta a Incidentes (IR)</span></a></li><li><a href="intro-to-cyber-security-seccion-14.html"><span class="n">14</span><span class="t">Continuidad del Negocio y Recuperación (BCP/DRP)</span></a></li><li><a href="intro-to-cyber-security-seccion-15.html"><span class="n">15</span><span class="t">Roles en Seguridad y Evaluación Práctica</span></a></li>
+      </ol>
+      <div class="sn-foot">Sección actual: <b>12 / 15</b></div>
+    </aside>
+
+    <div>
+      <div class="part" id="sec12">Sección 12 <span>Seguridad en la Nube y Virtualización</span></div>
+      <section><h2>Seguridad en entornos cloud y virtuales</h2><p class="sub">En la nube, la seguridad de las aplicaciones y datos se divide contractualmente entre el cliente y el proveedor.</p><div class="uses"><div class="use"><span class="ic">IaaS</span><p><b>Infrastructure as a Service.</b> El proveedor gestiona el hardware y la virtualización; el cliente administra el sistema operativo, parches y aplicaciones.</p></div><div class="use"><span class="ic">PaaS</span><p><b>Platform as a Service.</b> El proveedor gestiona SO y base de datos; el cliente solo gestiona su código y datos.</p></div><div class="use"><span class="ic">SaaS</span><p><b>Software as a Service.</b> El proveedor gestiona toda la pila tecnológica; el cliente solo gestiona usuarios y configuraciones de acceso.</p></div></div></section>
+      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q12-1">
+  <div class="qtop"><span class="qnum">Q1</span></div>
+  <p class="qen" lang="en">In the cloud Shared Responsibility Model, who is responsible for securing the physical datacenters and hardware?</p>
+  <p class="qes">¿En el Modelo de Responsabilidad Compartida de la nube, quién es responsable de la seguridad de los centros de datos y hardware físicos?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Cloud provider</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El <b>Cloud provider (proveedor de la nube)</b> asume la seguridad física, ambiental y de hardware de la infraestructura subyacente según el modelo de responsabilidad compartida.</div></div>
+</div><div class="qb" id="q12-2">
+  <div class="qtop"><span class="qnum">Q2</span></div>
+  <p class="qen" lang="en">In an Infrastructure as a Service (IaaS) deployment, who is responsible for patching and securing the guest operating system?</p>
+  <p class="qes">¿En un despliegue IaaS, quién es responsable de parchear y asegurar el sistema operativo invitado?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Customer</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">En IaaS, el <b>Customer (cliente)</b> tiene el control total sobre las máquinas virtuales y es el responsable directo de instalar parches de seguridad, configurar firewalls y proteger el SO invitado.</div></div>
+</div><div class="qb" id="q12-3">
+  <div class="qtop"><span class="qnum">Q3</span></div>
+  <p class="qen" lang="en">What lightweight virtualization technology shares the host OS kernel instead of virtualizing entire hardware layers?</p>
+  <p class="qes">¿Qué tecnología de virtualización ligera comparte el kernel del sistema operativo anfitrión?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Containers</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Los <b>Containers (contenedores)</b>, como Docker, comparten el mismo kernel del sistema anfitrión aislando aplicaciones en espacios de nombres (namespaces y cgroups), ofreciendo gran ligereza frente a las máquinas virtuales completas.</div></div>
+</div></section>
+      <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-cyber-security-seccion-11.html"><span class="pager-arrow icon-prev" aria-hidden="true"></span><span><small>Anterior sección</small><b>Sección 11</b></span></a><span class="section-position">12 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-cyber-security-seccion-13.html"><span><small>Siguiente sección</small><b>Sección 13</b></span><span class="pager-arrow icon-next" aria-hidden="true"></span></a></nav>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>
