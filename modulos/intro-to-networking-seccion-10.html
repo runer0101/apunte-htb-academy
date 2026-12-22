@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
@@ -20,7 +21,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="../index.html">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+      <span class="mi" aria-hidden="true">layers</span>
       HTB Academy <span class="bs">NET</span>
     </a>
     <nav class="navlinks" id="navlinks" aria-label="Secciones">
@@ -28,12 +29,12 @@
     </nav>
     <div class="tools">
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span class="mi" aria-hidden="true">menu</span>
       </button>
       <button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
         <span class="theme-icon" aria-hidden="true">
-          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          
+          
         </span>
         <span class="theme-label">Oscuro</span>
       </button>
@@ -46,7 +47,7 @@
     <div class="eyebrow">HTB Academy · Introduction to Networking</div>
     <h1>Protocolo de Transporte TCP</h1>
     <p class="lede">Conexión confiable: handshake de tres vías (SYN, SYN-ACK, ACK), flags de cabecera y control de flujo.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 10</b> de 15</span><span class="pill">TCP</span><span class="pill">3-way Handshake</span><span class="pill">Flags</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span aria-hidden="true">↓</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 10</b> de 15</span><span class="pill">TCP</span><span class="pill">3-way Handshake</span><span class="pill">Flags</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">10 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 10 de 15"><i style="width:66.7%"></i></div>
@@ -56,7 +57,7 @@
 
   <div class="layout">
     <aside class="sidenav" aria-label="Navegación del módulo">
-      <a class="sn-back" href="../index.html">← Todos los módulos</a>
+      <a class="sn-back" href="../index.html"><span class="mi" aria-hidden="true">arrow_back</span> Todos los módulos</a>
       <div class="sn-title">Secciones del módulo</div>
       <ol>
         <li><a href="intro-to-networking-seccion-1.html"><span class="n">1</span><span class="t">Redes y Topologías de Red</span></a></li><li><a href="intro-to-networking-seccion-2.html"><span class="n">2</span><span class="t">El Modelo OSI (Capas 1-4)</span></a></li><li><a href="intro-to-networking-seccion-3.html"><span class="n">3</span><span class="t">El Modelo OSI (Capas 5-7)</span></a></li><li><a href="intro-to-networking-seccion-4.html"><span class="n">4</span><span class="t">Modelo TCP/IP y Encapsulación</span></a></li><li><a href="intro-to-networking-seccion-5.html"><span class="n">5</span><span class="t">Direccionamiento IPv4 y Clases</span></a></li><li><a href="intro-to-networking-seccion-6.html"><span class="n">6</span><span class="t">Máscaras de Subred y Subnetting</span></a></li><li><a href="intro-to-networking-seccion-7.html"><span class="n">7</span><span class="t">Direccionamiento IPv6</span></a></li><li><a href="intro-to-networking-seccion-8.html"><span class="n">8</span><span class="t">Direccionamiento MAC y Capa de Enlace</span></a></li><li><a href="intro-to-networking-seccion-9.html"><span class="n">9</span><span class="t">Protocolo ARP (Address Resolution)</span></a></li><li><a href="intro-to-networking-seccion-10.html" class="on" aria-current="page"><span class="n">10</span><span class="t">Protocolo de Transporte TCP</span></a></li><li><a href="intro-to-networking-seccion-11.html"><span class="n">11</span><span class="t">Protocolo de Transporte UDP</span></a></li><li><a href="intro-to-networking-seccion-12.html"><span class="n">12</span><span class="t">Puertos y Sockets de Red</span></a></li><li><a href="intro-to-networking-seccion-13.html"><span class="n">13</span><span class="t">Servicios de Red: DNS y DHCP</span></a></li><li><a href="intro-to-networking-seccion-14.html"><span class="n">14</span><span class="t">Enrutamiento y Conmutación</span></a></li><li><a href="intro-to-networking-seccion-15.html"><span class="n">15</span><span class="t">Seguridad en Redes y Evaluación Práctica</span></a></li>
@@ -86,7 +87,7 @@
   <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">True</span></div>
   <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Es <b>True</b>. TCP numera cada byte y exige acuses de recibo (ACK). Si un paquete se pierde en tránsito, el emisor lo retransmite automáticamente.</div></div>
 </div></section>
-      <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-9.html"><span class="pager-arrow icon-prev" aria-hidden="true"></span><span><small>Anterior sección</small><b>Sección 9</b></span></a><span class="section-position">10 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-11.html"><span><small>Siguiente sección</small><b>Sección 11</b></span><span class="pager-arrow icon-next" aria-hidden="true"></span></a></nav>
+      <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-9.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 9</b></span></a><span class="section-position">10 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-11.html"><span><small>Siguiente sección</small><b>Sección 11</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>
 </main>
