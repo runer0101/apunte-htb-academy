@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Cyber Security</div>
     <h1>Infraestructura de Clave Pública (PKI) y TLS</h1>
     <p class="lede">Certificados digitales X.509, Autoridades de Certificación (CA), cadena de confianza y negociación segura HTTPS.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 10</b> de 15</span><span class="pill">PKI</span><span class="pill">Certificados X.509</span><span class="pill">Forward Secrecy</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 10</b> de 15</span><span class="pill">PKI</span><span class="pill">Certificados X.509</span><span class="pill">Forward Secrecy</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">10 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 10 de 15"><i style="width:66.7%"></i></div>
-      <div class="track-legend">Sección 10 de 15 del módulo ICS — Infraestructura de Clave Pública (PKI) y TLS (3 preguntas).</div>
+      <div class="track-legend">Sección 10 de 15 del módulo ICS — Infraestructura de Clave Pública (PKI) y TLS.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec10">Sección 10 <span>Infraestructura de Clave Pública (PKI) y TLS</span></div>
       <section><h2>Cómo la PKI asegura las conexiones en Internet</h2><p class="sub">La PKI resuelve el problema de la distribución de claves garantizando que una clave pública pertenece realmente a la entidad declarada.</p><div class="uses"><div class="use"><span class="ic">CA</span><p><b>Certificate Authority.</b> Entidad de confianza que firma certificados digitales tras validar la identidad del titular.</p></div><div class="use"><span class="ic">X509</span><p><b>Estándar X.509.</b> Formato oficial de certificados que asocia una clave pública con un nombre de dominio.</p></div><div class="use"><span class="ic">PFS</span><p><b>Perfect Forward Secrecy.</b> Genera claves de sesión efímeras únicas para que el robo de la clave privada no descifre el tráfico histórico grabado.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q10-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What trusted third-party organization issues and verifies digital certificates?</p>
-  <p class="qes">¿Qué organización de terceros de confianza emite y verifica certificados digitales?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Certificate Authority</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Una <b>Certificate Authority (CA)</b> es la entidad de confianza que valida la identidad del propietario de un sitio y firma digitalmente su certificado X.509.</div></div>
-</div><div class="qb" id="q10-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">What standard format defines the layout and fields of public key digital certificates used in TLS/HTTPS?</p>
-  <p class="qes">¿Qué formato estándar define la estructura y campos de los certificados de clave pública usados en TLS/HTTPS?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">X.509</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b>X.509</b> es el estándar internacional del ITU-T que especifica la sintaxis y los campos de los certificados de clave pública utilizados en SSL/TLS e infraestructuras PKI.</div></div>
-</div><div class="qb" id="q10-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">What cryptographic property guarantees that future compromise of a server private key will not decrypt past recorded sessions?</p>
-  <p class="qes">¿Qué propiedad criptográfica garantiza que el compromiso futuro de la clave privada de un servidor no descifrará sesiones grabadas en el pasado?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Forward secrecy</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b>Forward secrecy (o Perfect Forward Secrecy - PFS)</b> utiliza intercambio de claves efímero (ECDHE) en cada conexión para que las claves de sesión nunca dependan de la clave privada del servidor.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>Una <b>Certificate Authority (CA)</b> es la entidad de confianza que valida la identidad del propietario de un sitio y firma digitalmente su certificado X.509.</li><li><b>X.509</b> es el estándar internacional del ITU-T que especifica la sintaxis y los campos de los certificados de clave pública utilizados en SSL/TLS e infraestructuras PKI.</li><li><b>Forward secrecy (o Perfect Forward Secrecy - PFS)</b> utiliza intercambio de claves efímero (ECDHE) en cada conexión para que las claves de sesión nunca dependan de la clave privada del servidor.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-cyber-security-seccion-9.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 9</b></span></a><span class="section-position">10 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-cyber-security-seccion-11.html"><span><small>Siguiente sección</small><b>Sección 11</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

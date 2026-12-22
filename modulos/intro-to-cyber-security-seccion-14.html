@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Cyber Security</div>
     <h1>Continuidad del Negocio y Recuperación (BCP/DRP)</h1>
     <p class="lede">Planes de resiliencia operativa: métricas RTO y RPO, estrategia de copias de seguridad 3-2-1 y sitios de contingencia.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 14</b> de 15</span><span class="pill">RTO / RPO</span><span class="pill">Regla 3-2-1</span><span class="pill">BCP / DRP</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 14</b> de 15</span><span class="pill">RTO / RPO</span><span class="pill">Regla 3-2-1</span><span class="pill">BCP / DRP</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">14 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 14 de 15"><i style="width:93.3%"></i></div>
-      <div class="track-legend">Sección 14 de 15 del módulo ICS — Continuidad del Negocio y Recuperación (BCP/DRP) (3 preguntas).</div>
+      <div class="track-legend">Sección 14 de 15 del módulo ICS — Continuidad del Negocio y Recuperación (BCP/DRP).</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec14">Sección 14 <span>Continuidad del Negocio y Recuperación (BCP/DRP)</span></div>
       <section><h2>Resiliencia ante catástrofes y ataques</h2><p class="sub">Asegurar que la organización sobreviva a incidentes graves (como un ataque de ransomware masivo o desastres físicos).</p><div class="uses"><div class="use"><span class="ic">RTO</span><p><b>Recovery Time Objective.</b> Tiempo máximo admisible que un sistema puede permanecer inactivo tras un fallo.</p></div><div class="use"><span class="ic">RPO</span><p><b>Recovery Point Objective.</b> Cantidad máxima de datos que una organización tolera perder medida en tiempo transcurrido desde el último backup.</p></div><div class="use"><span class="ic">3-2-1</span><p><b>Regla de backups 3-2-1.</b> Mantener 3 copias de los datos en 2 medios distintos, con 1 copia almacenada fuera del sitio (off-site/inmutable).</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q14-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What metric defines the maximum acceptable duration of time that an application or service can remain offline after a disaster?</p>
-  <p class="qes">¿Qué métrica define la duración máxima aceptable que un servicio puede permanecer inactivo tras un desastre?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">RTO</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b>RTO (Recovery Time Objective)</b> cuantifica el tiempo límite que el negocio puede soportar sin que una aplicación o servicio esté operativo antes de sufrir pérdidas inaceptables.</div></div>
-</div><div class="qb" id="q14-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">What backup best-practice rule dictates maintaining 3 copies of data across 2 different media types with 1 copy stored off-site?</p>
-  <p class="qes">¿Qué regla de mejores prácticas de backup dicta mantener 3 copias de datos en 2 medios distintos con 1 copia fuera de la sede?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">3-2-1</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">La regla <b>3-2-1</b> es el estándar universal de respaldos para asegurar la supervivencia de la información frente a desastres físicos, fallos de disco o secuestros por ransomware.</div></div>
-</div><div class="qb" id="q14-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">What metric specifies the maximum acceptable amount of data loss measured in time between the last backup and a disaster?</p>
-  <p class="qes">¿Qué métrica especifica la cantidad máxima de pérdida de datos aceptable medida en tiempo entre el último backup y el incidente?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">RPO</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b>RPO (Recovery Point Objective)</b> determina la frecuencia requerida de las copias de seguridad: si el RPO es de 2 horas, deben generarse backups como mínimo cada 2 horas para no superar el umbral de pérdida admisible.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li><b>RTO (Recovery Time Objective)</b> cuantifica el tiempo límite que el negocio puede soportar sin que una aplicación o servicio esté operativo antes de sufrir pérdidas inaceptables.</li><li>La regla <b>3-2-1</b> es el estándar universal de respaldos para asegurar la supervivencia de la información frente a desastres físicos, fallos de disco o secuestros por ransomware.</li><li><b>RPO (Recovery Point Objective)</b> determina la frecuencia requerida de las copias de seguridad: si el RPO es de 2 horas, deben generarse backups como mínimo cada 2 horas para no superar el umbral de pérdida admisible.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-cyber-security-seccion-13.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 13</b></span></a><span class="section-position">14 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-cyber-security-seccion-15.html"><span><small>Siguiente sección</small><b>Sección 15</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

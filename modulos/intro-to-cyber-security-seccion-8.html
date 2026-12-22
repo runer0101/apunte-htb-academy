@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Cyber Security</div>
     <h1>Seguridad en Aplicaciones y Web (OWASP)</h1>
     <p class="lede">El OWASP Top 10: Inyecciones SQL, Cross-Site Scripting (XSS), control de acceso roto y prevención con consultas parametrizadas.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 8</b> de 15</span><span class="pill">OWASP Top 10</span><span class="pill">SQLi</span><span class="pill">XSS</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 8</b> de 15</span><span class="pill">OWASP Top 10</span><span class="pill">SQLi</span><span class="pill">XSS</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">8 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 8 de 15"><i style="width:53.3%"></i></div>
-      <div class="track-legend">Sección 8 de 15 del módulo ICS — Seguridad en Aplicaciones y Web (OWASP) (3 preguntas).</div>
+      <div class="track-legend">Sección 8 de 15 del módulo ICS — Seguridad en Aplicaciones y Web (OWASP).</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec8">Sección 8 <span>Seguridad en Aplicaciones y Web (OWASP)</span></div>
       <section><h2>Vulnerabilidades web más críticas</h2><p class="sub">Las aplicaciones web son el vector de entrada más atacado debido a su exposición pública constante.</p><div class="uses"><div class="use"><span class="ic">SQLi</span><p><b>SQL Injection.</b> El atacante inyecta código SQL en campos de entrada para manipular consultas a la base de datos.</p></div><div class="use"><span class="ic">XSS</span><p><b>Cross-Site Scripting.</b> Inyección de scripts maliciosos de JavaScript en páginas web que se ejecutan en los navegadores de otras víctimas.</p></div><div class="use"><span class="ic">Prep</span><p><b>Consultas Parametrizadas.</b> La defensa fundamental contra SQLi: compila la consulta previamente tratando los datos del usuario como literales puros.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q8-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What vulnerability occurs when an application executes untrusted user input directly as a database command?</p>
-  <p class="qes">¿Qué vulnerabilidad ocurre cuando una aplicación ejecuta entradas de usuario no confiables directamente como comandos de base de datos?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">SQL Injection</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b>SQL Injection (SQLi)</b> sucede cuando las entradas del usuario se concatenan sin validar en sentencias SQL, permitiendo a los atacantes extraer, modificar o borrar bases de datos completas.</div></div>
-</div><div class="qb" id="q8-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">What defense mechanism is the most effective primary prevention technique against SQL injection vulnerabilities?</p>
-  <p class="qes">¿Qué mecanismo de defensa es la técnica primaria más eficaz para prevenir vulnerabilidades de inyección SQL?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Prepared statements</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El uso de <b>Prepared statements (consultas preparadas o parametrizadas)</b> separa la lógica del código SQL de los datos suministrados por el usuario, impidiendo que los caracteres especiales alteren la estructura de la consulta.</div></div>
-</div><div class="qb" id="q8-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">What vulnerability class allows an attacker to inject malicious scripts into trusted websites that execute in the browser of other users?</p>
-  <p class="qes">¿Qué clase de vulnerabilidad permite inyectar scripts maliciosos en sitios fiables que se ejecutan en el navegador de otros usuarios?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">XSS</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b>XSS (Cross-Site Scripting)</b> permite inyectar scripts maliciosos del lado del cliente (típicamente JavaScript) para robar cookies de sesión, tokens de autenticación o manipular la interfaz web.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li><b>SQL Injection (SQLi)</b> sucede cuando las entradas del usuario se concatenan sin validar en sentencias SQL, permitiendo a los atacantes extraer, modificar o borrar bases de datos completas.</li><li>El uso de <b>Prepared statements (consultas preparadas o parametrizadas)</b> separa la lógica del código SQL de los datos suministrados por el usuario, impidiendo que los caracteres especiales alteren la estructura de la consulta.</li><li><b>XSS (Cross-Site Scripting)</b> permite inyectar scripts maliciosos del lado del cliente (típicamente JavaScript) para robar cookies de sesión, tokens de autenticación o manipular la interfaz web.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-cyber-security-seccion-7.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 7</b></span></a><span class="section-position">8 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-cyber-security-seccion-9.html"><span><small>Siguiente sección</small><b>Sección 9</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

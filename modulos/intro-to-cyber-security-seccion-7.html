@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Cyber Security</div>
     <h1>Seguridad en Redes y Defensa en Profundidad</h1>
     <p class="lede">Capas defensivas: DMZ (Zona Desmilitarizada), Firewalls, IDS pasivo frente a IPS en línea y microsegmentación.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 7</b> de 15</span><span class="pill">DMZ</span><span class="pill">IDS vs IPS</span><span class="pill">Defensa en Profundidad</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 7</b> de 15</span><span class="pill">DMZ</span><span class="pill">IDS vs IPS</span><span class="pill">Defensa en Profundidad</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">7 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 7 de 15"><i style="width:46.7%"></i></div>
-      <div class="track-legend">Sección 7 de 15 del módulo ICS — Seguridad en Redes y Defensa en Profundidad (3 preguntas).</div>
+      <div class="track-legend">Sección 7 de 15 del módulo ICS — Seguridad en Redes y Defensa en Profundidad.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec7">Sección 7 <span>Seguridad en Redes y Defensa en Profundidad</span></div>
       <section><h2>Estrategia de defensa en profundidad</h2><p class="sub">Ningún control individual es infalible; la seguridad eficaz requiere capas independientes que contengan la intrusión.</p><div class="uses"><div class="use"><span class="ic">DMZ</span><p><b>Zona Desmilitarizada.</b> Subred perimetral que aloja servidores con acceso a Internet (web, DNS, correo) separada de la red corporativa interna.</p></div><div class="use"><span class="ic">IDS</span><p><b>Intrusion Detection System.</b> Inspecciona el tráfico en modo pasivo mediante puertos SPAN/mirror y genera alertas ante firmas conocidas.</p></div><div class="use"><span class="ic">IPS</span><p><b>Intrusion Prevention System.</b> Dispositivo en línea (in-line) que bloquea y descarta activamente los paquetes maliciosos en tiempo real.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q7-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What architecture zone sits between a trusted internal network and an untrusted external network to host public-facing servers?</p>
-  <p class="qes">¿Qué zona de arquitectura se ubica entre una red interna de confianza y una externa no confiable para alojar servidores públicos?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">DMZ</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">La <b>DMZ (Demilitarized Zone)</b> actúa como zona de amortiguamiento para alojar servicios accesibles desde Internet, evitando que un servidor comprometido dé acceso directo a la intranet interna.</div></div>
-</div><div class="qb" id="q7-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">Unlike an IDS which only alerts on suspicious traffic, what system is deployed in-line to actively block malicious network packets?</p>
-  <p class="qes">¿A diferencia de un IDS que solo alerta, qué sistema se despliega en línea para bloquear activamente paquetes maliciosos?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">IPS</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Un <b>IPS (Intrusion Prevention System)</b> se sitúa en línea con el tráfico de red, lo que le permite descartar paquetes maliciosos y abortar conexiones peligrosas en el acto.</div></div>
-</div><div class="qb" id="q7-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">What security strategy advocates layering multiple independent defensive controls so that no single failure compromises the whole system?</p>
-  <p class="qes">¿Qué estrategia de seguridad aboga por superponer múltiples controles defensivos independientes para evitar puntos únicos de fallo?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Defense-in-depth</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">La <b>Defensa en Profundidad (Defense-in-depth)</b> aplica controles sucesivos (físicos, perimetrales, de red, de endpoint, de aplicación y de concienciación) para frenar al atacante en cada fase.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>La <b>DMZ (Demilitarized Zone)</b> actúa como zona de amortiguamiento para alojar servicios accesibles desde Internet, evitando que un servidor comprometido dé acceso directo a la intranet interna.</li><li>Un <b>IPS (Intrusion Prevention System)</b> se sitúa en línea con el tráfico de red, lo que le permite descartar paquetes maliciosos y abortar conexiones peligrosas en el acto.</li><li>La <b>Defensa en Profundidad (Defense-in-depth)</b> aplica controles sucesivos (físicos, perimetrales, de red, de endpoint, de aplicación y de concienciación) para frenar al atacante en cada fase.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-cyber-security-seccion-6.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 6</b></span></a><span class="section-position">7 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-cyber-security-seccion-8.html"><span><small>Siguiente sección</small><b>Sección 8</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

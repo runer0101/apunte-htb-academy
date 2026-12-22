@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Cyber Security</div>
     <h1>Criptografía y Cifrado de Datos</h1>
     <p class="lede">Cifrado simétrico (AES) frente a asimétrico (RSA/ECC), funciones hash unidireccionales y su rol en la seguridad de la información.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 9</b> de 15</span><span class="pill">AES</span><span class="pill">RSA</span><span class="pill">Hashing</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 9</b> de 15</span><span class="pill">AES</span><span class="pill">RSA</span><span class="pill">Hashing</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">9 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 9 de 15"><i style="width:60.0%"></i></div>
-      <div class="track-legend">Sección 9 de 15 del módulo ICS — Criptografía y Cifrado de Datos (3 preguntas).</div>
+      <div class="track-legend">Sección 9 de 15 del módulo ICS — Criptografía y Cifrado de Datos.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec9">Sección 9 <span>Criptografía y Cifrado de Datos</span></div>
       <section><h2>Algoritmos y mecanismos criptográficos</h2><p class="sub">La criptografía garantiza la confidencialidad, integridad y autenticidad en reposo y en tránsito.</p><div class="uses"><div class="use"><span class="ic">Symm</span><p><b>Cifrado Simétrico.</b> Misma clave para cifrar y descifrar (AES, ChaCha20). Muy rápido, ideal para grandes volúmenes de datos.</p></div><div class="use"><span class="ic">Asym</span><p><b>Cifrado Asimétrico.</b> Par de claves matemáticamente vinculadas: pública (cifra) y privada (descifra) (RSA, ECC).</p></div><div class="use"><span class="ic">Hash</span><p><b>Funciones Hash.</b> Resumen determinista y unidireccional de tamaño fijo (SHA-256). No reversible.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q9-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What symmetric encryption algorithm is the current worldwide standard approved by NIST?</p>
-  <p class="qes">¿Qué algoritmo de cifrado simétrico es el estándar mundial actual aprobado por el NIST?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">AES</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b>AES (Advanced Encryption Standard)</b> es el estándar criptográfico simétrico mundialmente adoptado, empleando claves de 128, 192 o 256 bits para proteger datos clasificados y comunicaciones.</div></div>
-</div><div class="qb" id="q9-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">In asymmetric cryptography, which key is used by the recipient to decrypt a message encrypted with their public key?</p>
-  <p class="qes">¿En criptografía asimétrica, qué clave utiliza el destinatario para descifrar un mensaje cifrado con su clave pública?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Private key</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">En el cifrado asimétrico, cualquiera puede usar la clave pública del destinatario para cifrar, pero únicamente la <b>Private key (clave privada)</b> correspondiente puede descifrar el mensaje.</div></div>
-</div><div class="qb" id="q9-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">True or False: A cryptographic hash function is reversible and allows recovering the original plaintext from the hash value.</p>
-  <p class="qes">Verdadero o falso: Una función hash criptográfica es reversible y permite recuperar el texto plano original a partir del valor hash.</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">False</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Es <b>False</b>. Las funciones hash son estrictamente funciones de un solo sentido (one-way); están diseñadas matemáticamente para que sea imposible recuperar el texto original a partir del hash.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li><b>AES (Advanced Encryption Standard)</b> es el estándar criptográfico simétrico mundialmente adoptado, empleando claves de 128, 192 o 256 bits para proteger datos clasificados y comunicaciones.</li><li>En el cifrado asimétrico, cualquiera puede usar la clave pública del destinatario para cifrar, pero únicamente la <b>Private key (clave privada)</b> correspondiente puede descifrar el mensaje.</li><li>Es <b>False</b>. Las funciones hash son estrictamente funciones de un solo sentido (one-way); están diseñadas matemáticamente para que sea imposible recuperar el texto original a partir del hash.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-cyber-security-seccion-8.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 8</b></span></a><span class="section-position">9 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-cyber-security-seccion-10.html"><span><small>Siguiente sección</small><b>Sección 10</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>
