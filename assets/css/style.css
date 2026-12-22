@@ -127,6 +127,16 @@
   --ring:0 0 0 3px rgba(18,209,151,.35);
 }
 
+/* Iconos: Material Symbols Rounded (Google Fonts) */
+.mi{
+  font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;
+  font-size:1em;line-height:1;letter-spacing:normal;text-transform:none;
+  display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;
+  font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;
+  -webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;user-select:none;
+  vertical-align:-0.125em;
+}
+
 /* ---------- 2. Reset ---------- */
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -185,9 +195,9 @@ html{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin}
   font-size:clamp(13px,1.8vw,14.5px);white-space:nowrap;color:var(--ink);min-width:0;
 }
 .brand:hover{text-decoration:none;color:var(--ink)}
-.brand svg{
-  color:var(--accent);flex:none;
-  width:28px;height:28px;padding:5px;border-radius:var(--r-xs);
+.brand .mi{
+  color:var(--accent);flex:none;font-size:17px;line-height:1;
+  width:28px;height:28px;display:grid;place-items:center;border-radius:var(--r-xs);
   background:var(--accent-soft);border:1px solid var(--accent-line);
 }
 .brand .bs{
@@ -230,7 +240,7 @@ html{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin}
 
 /* botón de menú móvil (oculto en escritorio) */
 .menu-toggle{display:none;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:var(--r-xs);background:var(--surface);color:var(--muted);cursor:pointer;flex:none}
-.menu-toggle svg{width:18px;height:18px}
+.menu-toggle .mi{font-size:18px;line-height:1}
 .menu-toggle:hover{border-color:var(--accent-line);color:var(--accent-ink)}
 
 /* ---------- 4. Layout ---------- */
@@ -275,8 +285,7 @@ h2::before{
   border-color:transparent;color:#fff;box-shadow:var(--shadow-sm);
 }
 .btn-pri:hover{color:#fff;border-color:transparent;box-shadow:var(--shadow)}
-.btn .link-arrow{width:30px;height:30px;border-radius:var(--r-xs)}
-.btn .link-arrow::before{width:8px;height:8px}
+.btn .link-arrow{width:30px;height:30px;border-radius:var(--r-xs);font-size:17px}
 .interaction-tip{
   display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:11px 13px;
   border:1px solid var(--accent-line);border-radius:var(--r-sm);background:var(--accent-soft);
@@ -295,7 +304,7 @@ h2::before{
   display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;
   letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:18px;
 }
-.eyebrow svg{width:14px;height:14px;color:var(--accent);flex:none}
+.eyebrow .mi{font-size:14px;line-height:1;color:var(--accent);flex:none}
 .lede{margin-top:16px;font-size:clamp(16px,1.9vw,18.5px);color:var(--muted);max-width:66ch;line-height:1.62}
 .lede b{color:var(--ink);font-weight:600}
 
@@ -313,7 +322,7 @@ h1{
   padding:6px 13px;border-radius:var(--r-pill);white-space:nowrap;
 }
 .pill b{color:var(--ink);font-weight:600}
-.pill svg{width:13px;height:13px;margin-right:7px;vertical-align:-2px;color:var(--accent)}
+.pill .mi{font-size:13px;line-height:1;margin-right:7px;vertical-align:-2px;color:var(--accent)}
 
 /* capa decorativa del hero (radiales + retícula) */
 .hero-deco{
@@ -441,20 +450,13 @@ h1{
   width:clamp(34px,5vw,56px);height:clamp(34px,5vw,56px);
   color:var(--accent-ink);border:1px solid var(--accent-line);border-radius:clamp(9px,1.2vw,15px);
   transition:background .18s,border-color .18s,transform .18s;
+  font-size:clamp(16px,1.8vw,22px);line-height:1;
 }
-.pager-arrow::before,.link-arrow::before{
-  content:"";display:block;width:clamp(8px,1.3vw,13px);height:clamp(8px,1.3vw,13px);
-  border-top:2px solid currentColor;border-right:2px solid currentColor;
-  transition:transform .18s;
-}
-.pager-arrow.icon-prev::before,.link-arrow.icon-prev::before{transform:rotate(-135deg)}
-.pager-arrow.icon-next::before,.link-arrow.icon-next::before{transform:rotate(45deg)}
 .section-pager-btn:hover .pager-arrow,.modcard:hover .link-arrow{
   background:var(--accent-soft);border-color:var(--accent);transform:translateX(2px);
 }
 .section-pager-btn:hover .pager-arrow.icon-prev,.modcard:hover .link-arrow.icon-prev{transform:translateX(-2px)}
-.modcard .link-arrow{width:34px;height:34px;border-radius:var(--r-sm)}
-.modcard .link-arrow::before{width:8px;height:8px}
+.modcard .link-arrow{width:34px;height:34px;border-radius:var(--r-sm);font-size:18px}
 .section-position{
   color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:12px;
   white-space:nowrap;text-align:center;padding:8px 13px;border:1px solid var(--line);
@@ -498,7 +500,7 @@ h1{
   background:var(--amber-soft);border:1px solid var(--amber-line);
   font-size:14px;color:var(--amber-ink);display:flex;gap:10px;align-items:flex-start;
 }
-.warn svg{flex:none;margin-top:2px;color:var(--amber-mid)}
+.warn .mi{font-size:16px;line-height:1;flex:none;margin-top:2px;color:var(--amber-mid)}
 .warn code{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--code-bg);padding:1.5px 6px;border-radius:var(--r-2xs)}
 .warn b{font-weight:600}
 
@@ -519,8 +521,9 @@ h1{
 /* .ic es dual: sigla de texto en los módulos ("CA", "01") y SVG en la portada.
    El tile de icono se aplica solo al SVG, sin depender de :has(). */
 .use .ic{color:var(--accent-ink);display:block;margin-bottom:10px}
-.use .ic svg{
-  width:19px;height:19px;padding:9px;border-radius:var(--r-sm);box-sizing:content-box;
+.use .ic .mi{
+  display:inline-grid;place-items:center;font-size:19px;line-height:1;
+  padding:9px;border-radius:var(--r-sm);box-sizing:content-box;
   background:var(--accent-soft);border:1px solid var(--accent-line);
   color:var(--accent-ink);box-shadow:var(--shadow-sm);
 }
@@ -1086,7 +1089,7 @@ body.quiz .qb.rev .row::after{content:""}
 /* ---------- 20. Bloque de ayuda ---------- */
 .fix{margin-top:16px;padding:20px 22px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line)}
 .fixh{font-weight:600;font-size:15.5px;margin-bottom:9px;display:flex;align-items:center;gap:9px}
-.fixh svg{color:var(--accent);flex:none}
+.fixh .mi{font-size:17px;line-height:1;color:var(--accent);flex:none}
 .fixol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;list-style:decimal}
 .fixol li{font-size:14px;color:var(--muted)}
 .fixol li b{color:var(--ink);font-weight:600}
@@ -1210,7 +1213,7 @@ footer{margin-top:80px;padding-top:26px;border-top:1px solid var(--line)}
   display:grid;place-items:center;width:30px;height:30px;margin-bottom:10px;border-radius:var(--r-xs);
   background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent-line);
 }
-.gprog .gi svg{width:15px;height:15px}
+.gprog .gi .mi{font-size:15px;line-height:1}
 .gprog .gv{font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
 .gprog .gv.hi{color:var(--accent-ink)}
 .gprog .gl{font-size:12.5px;color:var(--muted);margin-top:3px}
@@ -1525,7 +1528,7 @@ body.quiz .qb.rev{border-color:var(--accent-line);background:var(--surface)}
   .foot-note{font-size:12.5px}
   .foot-badge{font-size:11px;padding:4px 10px}
   .pill{font-size:11.5px;padding:5px 10px}
-  .pill svg{width:12px;height:12px}
+  .pill .mi{font-size:12px}
   .rb-track{width:60px}
 }
 @media(max-width:420px){
@@ -1569,7 +1572,7 @@ body.quiz .qb.rev{border-color:var(--accent-line);background:var(--surface)}
   .theme-label{display:none}
   .menu-toggle{width:30px;height:30px}
   .totop{right:10px;bottom:10px}
-  .totop svg{width:14px;height:14px}
+  .totop .mi{font-size:14px;line-height:1}
   .modcard{padding:14px 15px}
   .mcover{margin:-14px -15px 12px}
   .pcard{padding:14px}

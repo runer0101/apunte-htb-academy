@@ -91,12 +91,13 @@
     }
   ];
 
-  const ICONS = {
-    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
-    filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3Z"/>',
-    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-    bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
-    repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'
+  // Iconos Material Symbols Rounded (Google Fonts) por clave de paso.
+  const ICON_NAMES = {
+    download: 'download',
+    filter: 'filter_alt',
+    search: 'search',
+    bell: 'notifications',
+    repeat: 'repeat'
   };
 
   function initWorkflow() {
@@ -124,8 +125,7 @@
       [...steps.children].forEach((c, i) => c.setAttribute('aria-current', i === current ? 'step' : 'false'));
 
       let html =
-        '<div class="wt2"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[w.ic] + '</svg>' + w.t + '</div>' +
+        '<div class="wt2"><span class="mi" aria-hidden="true">' + (ICON_NAMES[w.ic] || 'info') + '</span>' + w.t + '</div>' +
         '<p>' + w.d + '</p>';
 
       if (w.ask.length) {
