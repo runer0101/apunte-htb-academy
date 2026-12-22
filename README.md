@@ -28,8 +28,8 @@ Cada tema cuenta con desgloses teóricos de protocolos, comandos de terminal rep
 | **Intro to Network Traffic Analysis (NTA)** | **15 de 15** | **58** | **Completado (100 %)** |
 | **Introduction to Cyber Security (ICS)** | **15 de 15** | **45** | **Completado (100 %)** |
 | **Introduction to Networking (NET)** | **15 de 15** | **45** | **Completado (100 %)** |
-| **Penetration Testing (PT)** | 0 de 15 | 0 | *Próximamente* |
-| **Totales globales** | **45 de 60** | **148** | **75 % global** |
+| **Penetration Testing Process (PT)** | **15 de 15** | **45** | **Completado (100 %)** |
+| **Totales globales** | **60 de 60** | **193** | **100 % global** |
 
 ---
 

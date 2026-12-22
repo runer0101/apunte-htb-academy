@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Vulnerability Assessment — Penetration Testing Process — Apunte HTB Academy</title>
+<meta name="description" content="Sección 9 de 15 del módulo Penetration Testing Process: Un escáner produce candidatos; el auditor valida cuáles son reales, explotables y relevantes para el negocio.">
+<meta name="author" content="apunte-htb-academy">
+<meta name="theme-color" content="#f2f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090c0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body data-module="pt" data-question-offset="0">
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html"><span class="mi" aria-hidden="true">layers</span>
+      HTB Academy <span class="bs">PT</span></a><div class="tools"><a class="iconbtn topbar-home" href="../index.html" title="Todos los módulos" aria-label="Todos los módulos"><span class="mi" aria-hidden="true">grid_view</span><span class="theme-label">Módulos</span></a>
+      <button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
+        <span class="theme-icon" aria-hidden="true"></span>
+        <span class="theme-label">Oscuro</span>
+      </button></div></div></header>
+
+<main class="wrap" id="contenido">
+  <div class="hero">
+    <div class="eyebrow">HTB Academy · Penetration Testing Process</div>
+    <h1>Evaluación de Vulnerabilidades</h1>
+    <p class="lede">Un escáner produce candidatos; el auditor valida cuáles son reales, explotables y relevantes para el negocio.</p>
+    <div class="hero-meta"><span class="pill"><b>Sección 9</b> de 15</span><span class="pill">CVE</span><span class="pill">CVSS</span><span class="pill">EPSS</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="track">
+      <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">9 / 15 secciones</span></div>
+      <div class="track-bar" role="img" aria-label="Sección 9 de 15"><i style="width:60.0%"></i></div>
+      <div class="track-legend">Sección 9 de 15 del módulo PT — Vulnerability Assessment (3 preguntas).</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidenav" aria-label="Navegación del módulo">
+      <a class="sn-back" href="../index.html"><span class="mi" aria-hidden="true">arrow_back</span> Todos los módulos</a>
+      <div class="sn-title">Secciones del módulo</div>
+      <ol><li><a href="intro-to-penetration-testing-seccion-1.html"><span class="n">1</span><span class="t">Introducción al camino del pentester</span></a></li><li><a href="intro-to-penetration-testing-seccion-2.html"><span class="n">2</span><span class="t">Estructura de los módulos (Academy Modules Layout)</span></a></li><li><a href="intro-to-penetration-testing-seccion-3.html"><span class="n">3</span><span class="t">Ejercicios y preguntas (Academy Exercises & Questions)</span></a></li><li><a href="intro-to-penetration-testing-seccion-4.html"><span class="n">4</span><span class="t">Penetration Testing Overview</span></a></li><li><a href="intro-to-penetration-testing-seccion-5.html"><span class="n">5</span><span class="t">Laws and Regulations</span></a></li><li><a href="intro-to-penetration-testing-seccion-6.html"><span class="n">6</span><span class="t">Penetration Testing Process</span></a></li><li><a href="intro-to-penetration-testing-seccion-7.html"><span class="n">7</span><span class="t">Pre-Engagement</span></a></li><li><a href="intro-to-penetration-testing-seccion-8.html"><span class="n">8</span><span class="t">Information Gathering</span></a></li><li><a href="intro-to-penetration-testing-seccion-9.html" class="on" aria-current="page"><span class="n">9</span><span class="t">Vulnerability Assessment</span></a></li><li><a href="intro-to-penetration-testing-seccion-10.html"><span class="n">10</span><span class="t">Exploitation</span></a></li><li><a href="intro-to-penetration-testing-seccion-11.html"><span class="n">11</span><span class="t">Post-Exploitation</span></a></li><li><a href="intro-to-penetration-testing-seccion-12.html"><span class="n">12</span><span class="t">Lateral Movement</span></a></li><li><a href="intro-to-penetration-testing-seccion-13.html"><span class="n">13</span><span class="t">Proof-of-Concept</span></a></li><li><a href="intro-to-penetration-testing-seccion-14.html"><span class="n">14</span><span class="t">Post-Engagement</span></a></li><li><a href="intro-to-penetration-testing-seccion-15.html"><span class="n">15</span><span class="t">Practice</span></a></li></ol>
+      <div class="sn-foot">Sección actual: <b>9 / 15</b></div>
+    </aside>
+
+    <div>
+      <div class="part" id="sec9">Sección 9 <span>Vulnerability Assessment</span></div>
+      <section><h2>De la vulnerabilidad al riesgo real</h2><p class="sub">La evaluación convierte los hallazgos en riesgos priorizados: qué es real, qué es explotable y cuánto impacto tiene para el negocio.</p><div class="uses"><div class="use"><span class="ic">CVE</span><p><b>CVE.</b> Identificador público y único de una vulnerabilidad concreta, asignado por una CNA y gestionado por el programa CVE de MITRE; el NVD del NIST añade puntuación y referencias.</p></div><div class="use"><span class="ic">CVSS</span><p><b>CVSS.</b> Puntuación de severidad de <b>0.0 a 10.0</b>. CVSS v3.1 se publicó en 2019 y <b>CVSS v4.0 en noviembre de 2023</b>; mide el aspecto técnico, no el impacto al negocio.</p></div><div class="use"><span class="ic">EPSS</span><p><b>EPSS.</b> Probabilidad (0 a 1) de que una vulnerabilidad publicada sea explotada en los próximos <b>30 días</b>; se publica a diario junto con su percentil.</p></div><div class="use"><span class="ic">KEV</span><p><b>CISA KEV.</b> Catálogo de vulnerabilidades con explotación conocida en la vida real; es una señal directa para priorizar parches.</p></div><div class="use"><span class="ic">SCAN</span><p><b>Escáneres.</b> Herramientas como Nessus, OpenVAS o Qualys detectan candidatos, pero generan <b>falsos positivos</b> que el auditor debe validar manualmente y reproducir.</p></div></div></section>
+      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q9-1">
+  <div class="qtop"><span class="qnum">Q1</span></div>
+  <p class="qen" lang="en">Which organization manages the CVE program that assigns vulnerability identifiers?</p>
+  <p class="qes">¿Qué organización gestiona el programa CVE que asigna los identificadores de vulnerabilidades?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">MITRE</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El programa <b>CVE</b> es gestionado por <b>MITRE</b> y patrocinado por la CISA de EE. UU.; los identificadores los asignan las CNA autorizadas.</div></div>
+</div><div class="qb" id="q9-2">
+  <div class="qtop"><span class="qnum">Q2</span></div>
+  <p class="qen" lang="en">What is the base score range of the CVSS severity system?</p>
+  <p class="qes">¿Cuál es el rango de puntuación base del sistema de severidad CVSS?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">0.0 to 10.0</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">CVSS puntúa la severidad de <b>0.0 a 10.0</b>; 0.0 es sin impacto y 10.0 es crítico.</div></div>
+</div><div class="qb" id="q9-3">
+  <div class="qtop"><span class="qnum">Q3</span></div>
+  <p class="qen" lang="en">What is a false positive in a vulnerability scan?</p>
+  <p class="qes">¿Qué es un falso positivo en un escaneo de vulnerabilidades?</p>
+  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">A reported vulnerability that does not actually exist</span></div>
+  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Un <b>falso positivo</b> es un hallazgo reportado por el escáner que en realidad no es explotable o no existe; hay que validarlo a mano.</div></div>
+</div></section>
+      <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-penetration-testing-seccion-8.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 8</b></span></a><span class="section-position">9 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-penetration-testing-seccion-10.html"><span><small>Siguiente sección</small><b>Sección 10</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>
