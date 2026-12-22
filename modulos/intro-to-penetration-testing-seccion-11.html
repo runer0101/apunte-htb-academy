@@ -30,11 +30,11 @@
     <div class="eyebrow">HTB Academy · Penetration Testing Process</div>
     <h1>Post-Explotación y Escalada</h1>
     <p class="lede">Con una sesión inicial, la post-explotación busca elevar privilegios, entender el alcance del compromiso y documentar el impacto.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 11</b> de 15</span><span class="pill">Privilegios</span><span class="pill">Linux</span><span class="pill">Windows</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 11</b> de 15</span><span class="pill">Privilegios</span><span class="pill">Linux</span><span class="pill">Windows</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">11 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 11 de 15"><i style="width:73.3%"></i></div>
-      <div class="track-legend">Sección 11 de 15 del módulo PT — Post-Exploitation (3 preguntas).</div>
+      <div class="track-legend">Sección 11 de 15 del módulo PT — Post-Exploitation.</div>
     </div>
   </div>
 
@@ -49,25 +49,7 @@
     <div>
       <div class="part" id="sec11">Sección 11 <span>Post-Exploitation</span></div>
       <section><h2>Escalar privilegios, persistir y evaluar el impacto</h2><p class="sub">La post-explotación amplía el acceso inicial: enumerar el sistema, escalar privilegios, obtener credenciales y evaluar qué información es valiosa.</p><div class="uses"><div class="use"><span class="ic">LINUX</span><p><b>Escalada en Linux.</b> <code>sudo -l</code>, binarios <b>SUID</b> (<code>find / -perm -4000 -type f 2&gt;/dev/null</code>), <b>capabilities</b>, tareas cron editables y scripts con credenciales; catálogo <b>GTFOBins</b> y enumeración con <b>linPEAS</b>.</p></div><div class="use"><span class="ic">WIN</span><p><b>Escalada en Windows.</b> <code>whoami /priv</code> (<b>SeImpersonatePrivilege</b> → familia Potato, SeDebugPrivilege), <b>unquoted service paths</b>, <b>AlwaysInstallElevated</b> en HKLM y HKCU; enumeración con <b>WinPEAS</b>.</p></div><div class="use"><span class="ic">CRED</span><p><b>Credenciales.</b> <b>Mimikatz</b> extrae hashes y tickets de memoria: <code>privilege::debug</code>, <code>sekurlsa::logonpasswords</code>, <code>lsadump::sam</code>.</p></div><div class="use"><span class="ic">PERS</span><p><b>Persistencia (solo si el RoE lo autoriza).</b> Técnicas ATT&CK TA0003: tareas programadas (T1053), autostart (T1547), crear cuentas (T1136), web shells (T1505).</p></div><div class="use"><span class="ic">DATA</span><p><b>Colección y exfiltración.</b> Enumerar recursos e información sensible (TA0009); exfiltrar por C2 (T1041), protocolo alternativo (T1048) o servicio web (T1567), minimizando el impacto y los datos.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q11-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">Which command lists the sudo privileges of the current user in Linux?</p>
-  <p class="qes">¿Qué comando lista los privilegios sudo del usuario actual en Linux?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">sudo -l</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><code>sudo -l</code> muestra los comandos que el usuario puede ejecutar con sudo y con qué opciones.</div></div>
-</div><div class="qb" id="q11-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">What does the SUID bit allow a binary to do?</p>
-  <p class="qes">¿Qué permite hacer el bit SUID a un binario?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Run with the permissions of its file owner</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Un binario con <b>SUID</b> se ejecuta con los permisos de su propietario; si el dueño es root, se ejecuta como root.</div></div>
-</div><div class="qb" id="q11-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">Which Windows privilege is commonly abused by the Potato family of privilege escalation tools?</p>
-  <p class="qes">¿Qué privilegio de Windows suele ser abusado por la familia de herramientas Potato de escalada de privilegios?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">SeImpersonatePrivilege</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b>SeImpersonatePrivilege</b> permite suplantar el token de otro usuario; JuicyPotato y similares lo usan para ejecutar como SYSTEM.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li><code>sudo -l</code> muestra los comandos que el usuario puede ejecutar con sudo y con qué opciones.</li><li>Un binario con <b>SUID</b> se ejecuta con los permisos de su propietario; si el dueño es root, se ejecuta como root.</li><li><b>SeImpersonatePrivilege</b> permite suplantar el token de otro usuario; JuicyPotato y similares lo usan para ejecutar como SYSTEM.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-penetration-testing-seccion-10.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 10</b></span></a><span class="section-position">11 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-penetration-testing-seccion-12.html"><span><small>Siguiente sección</small><b>Sección 12</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

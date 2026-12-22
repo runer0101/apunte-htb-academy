@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Networking</div>
     <h1>Seguridad en Redes y Evaluación Práctica</h1>
     <p class="lede">Mecanismos de defensa: firewalls con estado (stateful), NAT/PAT para traducción de puertos y túneles VPN cifrados.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 15</b> de 15</span><span class="pill">Firewall Stateful</span><span class="pill">NAT/PAT</span><span class="pill">VPN</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 15</b> de 15</span><span class="pill">Firewall Stateful</span><span class="pill">NAT/PAT</span><span class="pill">VPN</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">15 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 15 de 15"><i style="width:100.0%"></i></div>
-      <div class="track-legend">Sección 15 de 15 del módulo NET — Seguridad en Redes y Evaluación Práctica (3 preguntas).</div>
+      <div class="track-legend">Sección 15 de 15 del módulo NET — Seguridad en Redes y Evaluación Práctica.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec15">Sección 15 <span>Seguridad en Redes y Evaluación Práctica</span></div>
       <section><h2>Defensa perimetral y tecnologías de conexión segura</h2><p class="sub">Los controles de seguridad de red inspeccionan y restringen el flujo de paquetes para proteger la infraestructura interna.</p><div class="uses"><div class="use"><span class="ic">FW</span><p><b>Firewalls Stateful.</b> Mantienen una tabla de estados de conexión (SYN, ESTABLISHED) permitiendo el retorno de tráfico legítimo sin abrir puertos estáticamente.</p></div><div class="use"><span class="ic">PAT</span><p><b>Port Address Translation (PAT).</b> Variante de NAT que mapea miles de IPs privadas a una sola IP pública utilizando puertos origen dinámicos.</p></div><div class="use"><span class="ic">VPN</span><p><b>Virtual Private Network.</b> Crea un túnel cifrado (IPsec, OpenVPN, WireGuard) para transportar datos privados de forma segura a través de Internet.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q15-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What technology maps multiple private IP addresses to a single public IP address using different source ports?</p>
-  <p class="qes">¿Qué tecnología asigna múltiples direcciones IP privadas a una sola IP pública utilizando diferentes puertos de origen?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">PAT</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b>PAT (Port Address Translation)</b>, también conocido como NAT Overload, permite que cientos de dispositivos internos salgan a Internet compartiendo una única dirección IP pública distinguiéndose por sus puertos efímeros.</div></div>
-</div><div class="qb" id="q15-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">Which type of firewall tracks the state of active TCP connections to make filtering decisions?</p>
-  <p class="qes">¿Qué tipo de firewall realiza un seguimiento del estado de las conexiones TCP activas para tomar decisiones de filtrado?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Stateful</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Un firewall <b>Stateful</b> (con inspección de estado) rastrea el ciclo de vida de cada sesión de red (handshake TCP, flujo bidireccional), bloqueando paquetes entrantes no solicitados que no formen parte de una conexión ya establecida.</div></div>
-</div><div class="qb" id="q15-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">What technology establishes an encrypted, secure tunnel over an untrusted public network like the internet?</p>
-  <p class="qes">¿Qué tecnología establece un túnel seguro y cifrado sobre una red pública no confiable como Internet?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">VPN</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Una <b>VPN (Virtual Private Network)</b> cifra y encapsula el tráfico de datos, permitiendo a usuarios remotos y sedes corporativas comunicarse de forma segura y privada a través de redes públicas.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li><b>PAT (Port Address Translation)</b>, también conocido como NAT Overload, permite que cientos de dispositivos internos salgan a Internet compartiendo una única dirección IP pública distinguiéndose por sus puertos efímeros.</li><li>Un firewall <b>Stateful</b> (con inspección de estado) rastrea el ciclo de vida de cada sesión de red (handshake TCP, flujo bidireccional), bloqueando paquetes entrantes no solicitados que no formen parte de una conexión ya establecida.</li><li>Una <b>VPN (Virtual Private Network)</b> cifra y encapsula el tráfico de datos, permitiendo a usuarios remotos y sedes corporativas comunicarse de forma segura y privada a través de redes públicas.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-14.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 14</b></span></a><span class="section-position">15 <span>/</span> 15 secciones</span><span class="section-pager-btn section-pager-end" aria-disabled="true"><span><small>Última sección del módulo</small><b>Fin del módulo</b></span></span></nav>
     </div>
   </div>

@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Networking</div>
     <h1>Máscaras de Subred y Subnetting</h1>
     <p class="lede">Cálculo de subredes con notación CIDR, hosts utilizables y determinación de direcciones de red y broadcast.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 6</b> de 15</span><span class="pill">CIDR</span><span class="pill">Máscara de red</span><span class="pill">Cálculo de hosts</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 6</b> de 15</span><span class="pill">CIDR</span><span class="pill">Máscara de red</span><span class="pill">Cálculo de hosts</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">6 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 6 de 15"><i style="width:40.0%"></i></div>
-      <div class="track-legend">Sección 6 de 15 del módulo NET — Máscaras de Subred y Subnetting (3 preguntas).</div>
+      <div class="track-legend">Sección 6 de 15 del módulo NET — Máscaras de Subred y Subnetting.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec6">Sección 6 <span>Máscaras de Subred y Subnetting</span></div>
       <section><h2>Cómo funciona el cálculo de subredes</h2><p class="sub">La máscara de subred indica qué parte de la IP identifica a la red y qué parte a los hosts individuales mediante una operación AND lógica.</p><div class="uses"><div class="use"><span class="ic">/24</span><p><b>Máscara 255.255.255.0.</b> 24 bits de red, 8 bits de host = 256 IPs totales (254 utilizables).</p></div><div class="use"><span class="ic">/27</span><p><b>Máscara 255.255.255.224.</b> Salto de bloque de 32 IPs ($256-224 = 32$). 30 hosts utilizables.</p></div><div class="use"><span class="ic">/28</span><p><b>Máscara 255.255.255.240.</b> Salto de bloque de 16 IPs. 14 hosts utilizables.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q6-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What is the default subnet mask for a /24 network in decimal notation?</p>
-  <p class="qes">¿Cuál es la máscara de subred por defecto para una red /24 en notación decimal?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">255.255.255.0</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Un prefijo <code>/24</code> significa que los primeros 24 bits están puestos a 1: <code>11111111.11111111.11111111.00000000</code>, lo que en decimal corresponde exactamente a <b>255.255.255.0</b>.</div></div>
-</div><div class="qb" id="q6-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">How many usable host addresses are available in a /28 subnet?</p>
-  <p class="qes">¿Cuántas direcciones de host utilizables hay disponibles en una subred /28?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">14</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Una subred /28 dispone de $32 - 28 = 4$ bits para hosts. Total de IPs: $2^4 = 16$. Restando la dirección de red (la primera) y la de broadcast (la última), quedan <b>14 hosts utilizables</b>.</div></div>
-</div><div class="qb" id="q6-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">For the IP 192.168.1.50/26, what is the network address?</p>
-  <p class="qes">Para la IP 192.168.1.50/26, ¿cuál es la dirección de red?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">192.168.1.0</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Con /26 la máscara es 255.255.255.192. El salto de bloque es $256 - 192 = 64$. Los rangos son 0-63, 64-127, etc. Como .50 cae en el primer bloque (0-63), la dirección de red es <b>192.168.1.0</b> (y el broadcast es 192.168.1.63).</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>Un prefijo <code>/24</code> significa que los primeros 24 bits están puestos a 1: <code>11111111.11111111.11111111.00000000</code>, lo que en decimal corresponde exactamente a <b>255.255.255.0</b>.</li><li>Una subred /28 dispone de $32 - 28 = 4$ bits para hosts. Total de IPs: $2^4 = 16$. Restando la dirección de red (la primera) y la de broadcast (la última), quedan <b>14 hosts utilizables</b>.</li><li>Con /26 la máscara es 255.255.255.192. El salto de bloque es $256 - 192 = 64$. Los rangos son 0-63, 64-127, etc. Como .50 cae en el primer bloque (0-63), la dirección de red es <b>192.168.1.0</b> (y el broadcast es 192.168.1.63).</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-5.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 5</b></span></a><span class="section-position">6 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-7.html"><span><small>Siguiente sección</small><b>Sección 7</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

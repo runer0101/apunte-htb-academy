@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Networking</div>
     <h1>Servicios de Red: DNS y DHCP</h1>
     <p class="lede">Resolución de nombres en el Domain Name System (puerto 53) y asignación dinámica de IPs mediante el proceso DORA.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 13</b> de 15</span><span class="pill">DNS</span><span class="pill">DHCP</span><span class="pill">DORA</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 13</b> de 15</span><span class="pill">DNS</span><span class="pill">DHCP</span><span class="pill">DORA</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">13 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 13 de 15"><i style="width:86.7%"></i></div>
-      <div class="track-legend">Sección 13 de 15 del módulo NET — Servicios de Red: DNS y DHCP (3 preguntas).</div>
+      <div class="track-legend">Sección 13 de 15 del módulo NET — Servicios de Red: DNS y DHCP.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec13">Sección 13 <span>Servicios de Red: DNS y DHCP</span></div>
       <section><h2>DNS y DHCP: el pegamento de la red</h2><p class="sub">Permiten que los hosts obtengan configuración IP automáticamente y resuelvan nombres humanos a direcciones binarias.</p><div class="uses"><div class="use"><span class="ic">DNS</span><p><b>Domain Name System.</b> Registros <code>A</code> (IPv4), <code>AAAA</code> (IPv6), <code>CNAME</code> (alias), <code>MX</code> (correo). Opera en UDP 53.</p></div><div class="use"><span class="ic">DHCP</span><p><b>Dynamic Host Configuration Protocol.</b> Asigna IP, máscara, gateway y servidores DNS mediante cuatro mensajes DORA en puertos UDP 67/68.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q13-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What are the four steps of the DHCP IP assignment process?</p>
-  <p class="qes">¿Cuáles son los cuatro pasos del proceso de asignación de IP de DHCP?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">DORA</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El acrónimo <b>DORA</b> describe los cuatro pasos: <b>D</b>iscover (cliente busca servidor), <b>O</b>ffer (servidor ofrece IP), <b>R</b>equest (cliente solicita la oferta) y <b>A</b>cknowledge (servidor confirma la concesión).</div></div>
-</div><div class="qb" id="q13-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">Which DNS record type resolves a hostname to an IPv6 address?</p>
-  <p class="qes">¿Qué tipo de registro DNS resuelve un nombre de host a una dirección IPv6?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">AAAA</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El registro <b>AAAA</b> (llamado quad-A porque tiene cuatro veces los 32 bits de un registro A) asocia un dominio a una dirección IPv6 de 128 bits.</div></div>
-</div><div class="qb" id="q13-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">On which port does standard DNS query traffic operate?</p>
-  <p class="qes">¿En qué puerto opera el tráfico de consultas DNS estándar?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">53</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Las consultas de resolución de nombres DNS se efectúan por defecto en el puerto UDP <b>53</b> (usando TCP 53 únicamente para respuestas grandes o transferencias de zona).</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>El acrónimo <b>DORA</b> describe los cuatro pasos: <b>D</b>iscover (cliente busca servidor), <b>O</b>ffer (servidor ofrece IP), <b>R</b>equest (cliente solicita la oferta) y <b>A</b>cknowledge (servidor confirma la concesión).</li><li>El registro <b>AAAA</b> (llamado quad-A porque tiene cuatro veces los 32 bits de un registro A) asocia un dominio a una dirección IPv6 de 128 bits.</li><li>Las consultas de resolución de nombres DNS se efectúan por defecto en el puerto UDP <b>53</b> (usando TCP 53 únicamente para respuestas grandes o transferencias de zona).</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-12.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 12</b></span></a><span class="section-position">13 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-14.html"><span><small>Siguiente sección</small><b>Sección 14</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

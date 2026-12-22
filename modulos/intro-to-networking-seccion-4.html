@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Networking</div>
     <h1>Modelo TCP/IP y Encapsulación</h1>
     <p class="lede">El modelo práctico de Internet: 4 capas, proceso de encapsulación y desencapsulación de cabeceras en cada salto.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 4</b> de 15</span><span class="pill">TCP/IP</span><span class="pill">Encapsulación</span><span class="pill">PDU Flow</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 4</b> de 15</span><span class="pill">TCP/IP</span><span class="pill">Encapsulación</span><span class="pill">PDU Flow</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">4 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 4 de 15"><i style="width:26.7%"></i></div>
-      <div class="track-legend">Sección 4 de 15 del módulo NET — Modelo TCP/IP y Encapsulación (3 preguntas).</div>
+      <div class="track-legend">Sección 4 de 15 del módulo NET — Modelo TCP/IP y Encapsulación.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec4">Sección 4 <span>Modelo TCP/IP y Encapsulación</span></div>
       <section><h2>El modelo de 4 capas de TCP/IP (DoD)</h2><p class="sub">Desarrollado para ARPANET, es la arquitectura real sobre la que funciona Internet.</p><div class="uses"><div class="use"><span class="ic">01</span><p><b>Application.</b> Agrupa las funciones de las capas 5, 6 y 7 de OSI (HTTP, SSH, DNS).</p></div><div class="use"><span class="ic">02</span><p><b>Transport.</b> Comunicación host-a-host (TCP, UDP).</p></div><div class="use"><span class="ic">03</span><p><b>Internet.</b> Enrutamiento global e interconexión lógica (IP, ICMP).</p></div><div class="use"><span class="ic">04</span><p><b>Network Access.</b> Acceso al medio y hardware físico (Ethernet, Wi-Fi, MAC, ARP).</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q4-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">How many layers does the standard TCP/IP model have?</p>
-  <p class="qes">¿Cuántas capas tiene el modelo estándar TCP/IP?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">4</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El modelo TCP/IP clásico (definido en RFC 1122) consta de <b>4 capas</b>: Network Access, Internet, Transport y Application (algunos autores modernos dividen Network Access en Enlace y Física para hacer 5 capas, pero el estándar histórico de HTB son 4).</div></div>
-</div><div class="qb" id="q4-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">What is the process called when headers and trailers are added to data as it moves down the network stack?</p>
-  <p class="qes">¿Cómo se llama el proceso en el que se añaden cabeceras y colas a los datos a medida que descienden por la pila de red?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Encapsulation</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El proceso de empaquetar datos agregando cabeceras de control en cada nivel inferior se denomina <b>Encapsulación</b> (Encapsulation). Al recibirse en destino, el proceso inverso de quitar cabeceras se llama desencapsulación.</div></div>
-</div><div class="qb" id="q4-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">What layer in the TCP/IP model corresponds to OSI Layers 5, 6, and 7?</p>
-  <p class="qes">¿Qué capa en el modelo TCP/IP se corresponde con las capas 5, 6 y 7 de OSI?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Application</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">En la arquitectura TCP/IP, toda la lógica de gestión de sesión, formateo sintáctico, cifrado y lógica de protocolo recae de manera unificada en la <b>Capa de Aplicación</b> (Application layer).</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>El modelo TCP/IP clásico (definido en RFC 1122) consta de <b>4 capas</b>: Network Access, Internet, Transport y Application (algunos autores modernos dividen Network Access en Enlace y Física para hacer 5 capas, pero el estándar histórico de HTB son 4).</li><li>El proceso de empaquetar datos agregando cabeceras de control en cada nivel inferior se denomina <b>Encapsulación</b> (Encapsulation). Al recibirse en destino, el proceso inverso de quitar cabeceras se llama desencapsulación.</li><li>En la arquitectura TCP/IP, toda la lógica de gestión de sesión, formateo sintáctico, cifrado y lógica de protocolo recae de manera unificada en la <b>Capa de Aplicación</b> (Application layer).</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-3.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 3</b></span></a><span class="section-position">4 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-5.html"><span><small>Siguiente sección</small><b>Sección 5</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

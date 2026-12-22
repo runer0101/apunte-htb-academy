@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Networking</div>
     <h1>Enrutamiento y Conmutación</h1>
     <p class="lede">Diferencias funcionales entre switches y routers, papel del Default Gateway y lectura de tablas de rutas.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 14</b> de 15</span><span class="pill">Routing</span><span class="pill">Default Gateway</span><span class="pill">ip route</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 14</b> de 15</span><span class="pill">Routing</span><span class="pill">Default Gateway</span><span class="pill">ip route</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">14 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 14 de 15"><i style="width:93.3%"></i></div>
-      <div class="track-legend">Sección 14 de 15 del módulo NET — Enrutamiento y Conmutación (3 preguntas).</div>
+      <div class="track-legend">Sección 14 de 15 del módulo NET — Enrutamiento y Conmutación.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec14">Sección 14 <span>Enrutamiento y Conmutación</span></div>
       <section><h2>Mover tráfico dentro y fuera de la red</h2><p class="sub">Los switches conectan dispositivos dentro de la misma subred local; los routers interconectan subredes dispares analizando cabeceras IP.</p><div class="uses"><div class="use"><span class="ic">SW</span><p><b>Switch (Capa 2).</b> Reenvía tramas mediante direcciones MAC utilizando su tabla de reenvío de hardware (CAM).</p></div><div class="use"><span class="ic">RT</span><p><b>Router (Capa 3).</b> Conecta redes lógicas distintas. Determina el siguiente salto hacia la red de destino.</p></div><div class="use"><span class="ic">GW</span><p><b>Default Gateway.</b> La IP de la interfaz local del router a la que se envían todos los paquetes que no tienen como destino la red local.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q14-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What device is used to route packets between different networks and subnets?</p>
-  <p class="qes">¿Qué dispositivo se utiliza para enrutar paquetes entre diferentes redes y subredes?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Router</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Un <b>Router</b> opera en la Capa 3 del modelo OSI, examinando las direcciones IP de los paquetes para tomar decisiones de reenvío entre subredes separadas.</div></div>
-</div><div class="qb" id="q14-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">What is the address of the local router used by a host to reach external networks called?</p>
-  <p class="qes">¿Cómo se llama la dirección del router local que usa un host para alcanzar redes externas?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Default Gateway</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El <b>Default Gateway</b> (puerta de enlace predeterminada) es el host/router local al que se envían todos los paquetes cuyo destino no pertenece a la subred local.</div></div>
-</div><div class="qb" id="q14-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">What Linux command displays the kernel IP routing table?</p>
-  <p class="qes">¿Qué comando de Linux muestra la tabla de enrutamiento IP del núcleo?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">ip route</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El comando moderno en Linux es <code>ip route</code> (o <code>ip r</code>), el cual sustituye al comando histórico <code>route -n</code> para inspeccionar las rutas configuradas.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>Un <b>Router</b> opera en la Capa 3 del modelo OSI, examinando las direcciones IP de los paquetes para tomar decisiones de reenvío entre subredes separadas.</li><li>El <b>Default Gateway</b> (puerta de enlace predeterminada) es el host/router local al que se envían todos los paquetes cuyo destino no pertenece a la subred local.</li><li>El comando moderno en Linux es <code>ip route</code> (o <code>ip r</code>), el cual sustituye al comando histórico <code>route -n</code> para inspeccionar las rutas configuradas.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-13.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 13</b></span></a><span class="section-position">14 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-15.html"><span><small>Siguiente sección</small><b>Sección 15</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

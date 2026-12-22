@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Networking</div>
     <h1>Protocolo de Transporte TCP</h1>
     <p class="lede">Conexión confiable: handshake de tres vías (SYN, SYN-ACK, ACK), flags de cabecera y control de flujo.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 10</b> de 15</span><span class="pill">TCP</span><span class="pill">3-way Handshake</span><span class="pill">Flags</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 10</b> de 15</span><span class="pill">TCP</span><span class="pill">3-way Handshake</span><span class="pill">Flags</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">10 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 10 de 15"><i style="width:66.7%"></i></div>
-      <div class="track-legend">Sección 10 de 15 del módulo NET — Protocolo de Transporte TCP (3 preguntas).</div>
+      <div class="track-legend">Sección 10 de 15 del módulo NET — Protocolo de Transporte TCP.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec10">Sección 10 <span>Protocolo de Transporte TCP</span></div>
       <section><h2>Mecanismo del apretón de manos TCP</h2><p class="sub">TCP es un protocolo orientado a conexión que garantiza la entrega ordenada y libre de errores de los datos.</p><div class="uses"><div class="use"><span class="ic">SYN</span><p><b>Paso 1.</b> El cliente envía un paquete con el flag <code>SYN</code> activo y un número de secuencia inicial (ISN).</p></div><div class="use"><span class="ic">S-A</span><p><b>Paso 2.</b> El servidor responde con <code>SYN-ACK</code>, confirmando el número del cliente y enviando el suyo propio.</p></div><div class="use"><span class="ic">ACK</span><p><b>Paso 3.</b> El cliente responde con <code>ACK</code>. La conexión queda establecida y lista para transferir datos.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q10-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What is the sequence of flags exchanged in the standard TCP three-way handshake?</p>
-  <p class="qes">¿Cuál es la secuencia de flags intercambiados en el handshake estándar de tres vías de TCP?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">SYN, SYN-ACK, ACK</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">La secuencia universal para establecer una conexión TCP ordenada es: <b>SYN</b> (cliente), <b>SYN-ACK</b> (servidor) y <b>ACK</b> (cliente confirmando).</div></div>
-</div><div class="qb" id="q10-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">Which TCP flag is used to immediately abort or reset an invalid connection?</p>
-  <p class="qes">¿Qué flag de TCP se utiliza para abortar o reiniciar inmediatamente una conexión no válida?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">RST</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El flag <b>RST (Reset)</b> le comunica al interlocutor que la conexión debe terminarse de golpe, habitual cuando se intenta conectar a un puerto cerrado o se detecta un paquete fuera de secuencia.</div></div>
-</div><div class="qb" id="q10-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">True or False: TCP provides guaranteed packet delivery and sequence ordering.</p>
-  <p class="qes">Verdadero o falso: TCP proporciona entrega garantizada y orden secuencial de paquetes.</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">True</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Es <b>True</b>. TCP numera cada byte y exige acuses de recibo (ACK). Si un paquete se pierde en tránsito, el emisor lo retransmite automáticamente.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>La secuencia universal para establecer una conexión TCP ordenada es: <b>SYN</b> (cliente), <b>SYN-ACK</b> (servidor) y <b>ACK</b> (cliente confirmando).</li><li>El flag <b>RST (Reset)</b> le comunica al interlocutor que la conexión debe terminarse de golpe, habitual cuando se intenta conectar a un puerto cerrado o se detecta un paquete fuera de secuencia.</li><li>Es <b>True</b>. TCP numera cada byte y exige acuses de recibo (ACK). Si un paquete se pierde en tránsito, el emisor lo retransmite automáticamente.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-9.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 9</b></span></a><span class="section-position">10 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-11.html"><span><small>Siguiente sección</small><b>Sección 11</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

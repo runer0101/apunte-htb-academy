@@ -18,11 +18,11 @@
 <meta property="og:site_name" content="apunte-htb-academy">
 <meta property="og:url" content="https://runer0101.github.io/apunte-htb-academy/modulos/intro-to-network-traffic-analysis-seccion-3.html">
 <meta property="og:title" content="Manual básico: Capas 5-7 — Apunte HTB Academy">
-<meta property="og:description" content="Secciones 1 a 3 de 15 del módulo de HTB Academy, con las 17 preguntas del quiz bilingües y la explicación de cada respuesta.">
+<meta property="og:description" content="Secciones 1 a 3 de 15 del módulo de HTB Academy, con resúmenes y explicaciones propias.">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Intro to Network Traffic Analysis — Apunte HTB Academy">
-<meta name="twitter:description" content="Secciones 1 a 3 de 15 del módulo de HTB Academy, con las 17 preguntas del quiz bilingües y la explicación de cada respuesta.">
+<meta name="twitter:description" content="Secciones 1 a 3 de 15 del módulo de HTB Academy, con resúmenes y explicaciones propias.">
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 
@@ -62,7 +62,7 @@
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">help</span>
-        <b>58</b> preguntas con explicación
+        Ideas clave con explicación
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">translate</span>
@@ -211,221 +211,7 @@
   </section>
 
   <!-- ---------- 3.4 SMB ---------- -->
-  <section>
-    <h2>SMB</h2>
-    <p class="sub">Se ve sobre todo en entornos empresariales de Windows. Permite <b>compartir recursos entre hosts</b>: impresoras, unidades compartidas, servidores de autenticación. Es <b>orientado a conexión</b> y <b>requiere autenticación del usuario</b> para garantizar permisos correctos sobre el recurso.</p>
-
-    <div class="card" style="padding:20px 22px">
-      <div class="visrow" style="border-bottom:1px solid var(--line-soft)"><span class="lbl"><b>Antes</b>NetBIOS</span><span class="val">Mecanismo de transporte vía <b>UDP 137 y 138</b>.</span></div>
-      <div class="visrow" style="border-bottom:1px solid var(--line-soft)"><span class="lbl"><b>Moderno</b>TCP directo</span><span class="val"><b>Puerto 445</b> — transporte directo sobre TCP.</span></div>
-      <div class="visrow" style="border-bottom:1px solid var(--line-soft)"><span class="lbl"><b>También</b>NetBIOS/TCP</span><span class="val"><b>Puerto 139</b> — NetBIOS sobre TCP.</span></div>
-      <div class="visrow"><span class="lbl"><b>E incluso</b>QUIC</span><span class="val">También soporta el protocolo <b>QUIC</b>.</span></div>
-    </div>
-
-    <p class="sub" style="margin-top:22px">Como cualquier otra aplicación que usa TCP, hace su <b>handshake de tres vías</b> y acusa los paquetes recibidos. En la captura del módulo se ven los handshakes TCP en cada sesión y el <b>puerto 445</b> en origen y destino, indicativo de SMB sobre TCP.</p>
-
-    <div class="trap">
-      <b>La lectura de seguridad, que es lo que te van a preguntar:</b> uno o dos fallos de autenticación son relativamente comunes. <b>Un gran grupo de ellos repetidos puede indicar que alguien no autorizado intenta acceder a una cuenta o usar credenciales robadas para moverse lateralmente.</b> Es la táctica clásica: tomar un usuario autenticado, robar sus credenciales y usarlas para moverse o acceder a recursos donde normalmente sería denegado. Y ojo: ver que un host accede a archivos compartidos en <b>otros</b> hosts no es común — fíjate en quién pide las conexiones, a dónde va y qué hace.
-    </div>
-  </section>
-
-
-
-
-
-    <h2 style="margin-top:48px">Sección 3 — Capas 5-7 (8 preguntas)</h2>
-    <p class="sub">HTTP, HTTPS, FTP y SMB. Fíjate en que la 2 y la 5 piden números exactos, y la 2 exige un espacio entre ellos.</p>
-
-    <div class="qblock">
-
-      <!-- Q1 -->
-      <div class="qb" id="q3-1">
-        <div class="qtop">
-          <span class="qnum">Q1</span>
-          <span class="qlab l-en" lang="en">Question</span>
-          <span class="qlab l-es">Traducción</span>
-        </div>
-        <p class="qen" lang="en">What is the default operational mode method used by FTP?</p>
-        <p class="qes">¿Cuál es el método del modo operativo por defecto utilizado por FTP?</p>
-        <div class="row">
-          <span class="qlab l-an">Respuesta</span>
-          <span class="ans">Active</span>
-        </div>
-        <div class="why-wrap">
-          <span class="qlab l-wy">Por qué</span>
-          <div class="why">El <b>modo activo es el método por defecto</b>. Funciona así: el cliente manda el comando <code>PORT</code> diciendo qué puerto usar para los datos, y es el <b>servidor</b> el que se conecta de vuelta hacia el cliente.<br><br>El modo pasivo (<code>PASV</code>) es la alternativa: ahí es el cliente quien se conecta al servidor. Existe justo para funcionar detrás de NAT y firewalls, donde el servidor no puede alcanzarte.<br><br>Si <code>Active</code> te lo marca mal, prueba <code>active mode</code>.</div>
-        </div>
-      </div>
-
-      <!-- Q2 -->
-      <div class="qb" id="q3-2">
-        <div class="qtop">
-          <span class="qnum">Q2</span>
-          <span class="qlab l-en" lang="en">Question</span>
-          <span class="qlab l-es">Traducción</span>
-        </div>
-        <p class="qen" lang="en">FTP utilizes what two ports for command and data transfer? (separate the two numbers with a space)</p>
-        <p class="qes">¿Qué dos puertos utiliza FTP para la transferencia de comandos y datos? (separa los dos números con un espacio)</p>
-        <div class="row">
-          <span class="qlab l-an">Respuesta</span>
-          <span class="ans">20 21</span>
-        </div>
-        <div class="why-wrap">
-          <span class="qlab l-wy">Por qué</span>
-          <div class="why">El <b>21</b> es el canal de <b>comandos</b> (USER, PASS, LIST, RETR…) y el <b>20</b> es el puerto tradicional del canal de <b>datos en modo activo</b>. En modo pasivo, el servidor anuncia un puerto de datos negociado, pero la respuesta que pide este quiz sigue siendo <code>20 21</code>.<br><br>La plataforma los pide separados por un espacio y en ese orden: <code>20 21</code>. Si escribes <code>2021</code> sin espacio, lo marca como incorrecto aunque los números sean correctos.</div>
-        </div>
-      </div>
-
-      <!-- Q3 -->
-      <div class="qb" id="q3-3">
-        <div class="qtop">
-          <span class="qnum">Q3</span>
-          <span class="qlab l-en" lang="en">Question</span>
-          <span class="qlab l-es">Traducción</span>
-        </div>
-        <p class="qen" lang="en">Does SMB utilize TCP or UDP as its transport layer protocol?</p>
-        <p class="qes">¿SMB utiliza TCP o UDP como protocolo de capa de transporte?</p>
-        <div class="row">
-          <span class="qlab l-an">Respuesta</span>
-          <span class="ans">TCP</span>
-        </div>
-        <div class="why-wrap">
-          <span class="qlab l-wy">Por qué</span>
-          <div class="why">El SMB moderno se mueve <b>directamente sobre TCP</b>. NetBIOS por UDP 137/138 es el mecanismo <b>antiguo</b>; hoy también existe NetBIOS sobre TCP en el 139 e incluso SMB sobre QUIC.<br><br>En una captura actual verás el <b>puerto 445</b> y un handshake de tres vías normal de TCP. SMB está orientado a conexión y además exige autenticación del usuario antes de dejarle tocar el recurso.</div>
-        </div>
-      </div>
-
-      <!-- Q4 -->
-      <div class="qb" id="q3-4">
-        <div class="qtop">
-          <span class="qnum">Q4</span>
-          <span class="qlab l-en" lang="en">Question</span>
-          <span class="qlab l-es">Traducción</span>
-        </div>
-        <p class="qen" lang="en">SMB has moved to using what TCP port?</p>
-        <p class="qes">¿SMB ha pasado a usar qué puerto TCP?</p>
-        <div class="row">
-          <span class="qlab l-an">Respuesta</span>
-          <span class="ans">445</span>
-        </div>
-        <div class="why-wrap">
-          <span class="qlab l-wy">Por qué</span>
-          <div class="why">El <b>445</b> es SMB directo sobre TCP. Antes SMB depended de NetBIOS: UDP 137 y 138, y 139 por TCP. Con el 445 el tráfico ya no necesita NetBIOS.<br><br>No los confundas: <b>137, 138 y 139 son NetBIOS</b>; el 445 es SMB moderno. Si en una captura ves 139, es SMB legacy.</div>
-        </div>
-      </div>
-
-      <!-- Q5 -->
-      <div class="qb" id="q3-5">
-        <div class="qtop">
-          <span class="qnum">Q5</span>
-          <span class="qlab l-en" lang="en">Question</span>
-          <span class="qlab l-es">Traducción</span>
-        </div>
-        <p class="qen" lang="en">Hypertext Transfer Protocol uses what well known TCP port number?</p>
-        <p class="qes">¿Qué número de puerto TCP bien conocido usa el Protocolo de Transferencia de Hipertexto?</p>
-        <div class="row">
-          <span class="qlab l-an">Respuesta</span>
-          <span class="ans">80</span>
-        </div>
-        <div class="why-wrap">
-          <span class="qlab l-wy">Por qué</span>
-          <div class="why">HTTP usa el puerto <b>80</b>, y el <b>8080</b> es su puerto alternativo registrado (<code>http-alt</code>).<br><br>El puerto que más verás en el mundo es el <b>443</b>, pero ese es de HTTPS, no de HTTP. Es la confusión más frecuente del capítulo: si te piden el puerto de HTTP y respondes 443, en realidad estás respondiendo la pregunta de HTTPS.</div>
-        </div>
-      </div>
-
-      <!-- Q6 -->
-      <div class="qb" id="q3-6">
-        <div class="qtop">
-          <span class="qnum">Q6</span>
-          <span class="qlab l-en" lang="en">Question</span>
-          <span class="qlab l-es">Traducción</span>
-        </div>
-        <p class="qen" lang="en">What HTTP method is used to request information and content from the webserver?</p>
-        <p class="qes">¿Qué método HTTP se usa para solicitar información y contenido del servidor web?</p>
-        <div class="row">
-          <span class="qlab l-an">Respuesta</span>
-          <span class="ans">GET</span>
-        </div>
-        <div class="why-wrap">
-          <span class="qlab l-wy">Por qué</span>
-          <div class="why">GET es el método más utilizado: <b>solicita información y contenido</b> y devuelve el cuerpo del mensaje.<br><br>HEAD es el parecido: mismo tipo de petición pero <b>sin el cuerpo</b> — por eso se considera «seguro» y sirve para averiguar información y estado del servidor sin descargar nada.<br><br>Y para separar los otros dos: <b>POST</b> crea entidades secundarias en la URI (un comentario, un mensaje), mientras que <b>PUT</b> crea o actualiza el objeto en esa misma URI.</div>
-        </div>
-      </div>
-
-      <!-- Q7 -->
-      <div class="qb" id="q3-7">
-        <div class="qtop">
-          <span class="qnum">Q7</span>
-          <span class="qlab l-en" lang="en">Question</span>
-          <span class="qlab l-es">Traducción</span>
-        </div>
-        <p class="qen" lang="en">What web based protocol uses TLS as a security measure?</p>
-        <p class="qes">¿Qué protocolo basado en web usa TLS como medida de seguridad?</p>
-        <div class="row">
-          <span class="qlab l-an">Respuesta</span>
-          <span class="ans">HTTPS</span>
-        </div>
-        <div class="why-wrap">
-          <span class="qlab l-wy">Por qué</span>
-          <div class="why">HTTPS es HTTP transportado dentro de <b>TLS</b> (SSL es el antecesor). TLS protege la conversación de aplicación: el GET, el POST, la sesión y las cookies ya no viajan legibles por la red.<br><br>Sus puertos habituales son el <b>443</b> y el alternativo <b>8443</b>. Antes de TLS, alguien que pudiera observar la misma LAN podía leer el tráfico web; cifrarlo dificulta esa interceptación y ayuda a detectar modificaciones.</div>
-        </div>
-      </div>
-
-      <!-- Q8 -->
-      <div class="qb" id="q3-8">
-        <div class="qtop">
-          <span class="qnum">Q8</span>
-          <span class="qlab l-en" lang="en">Question</span>
-          <span class="qlab l-es">Traducción</span>
-        </div>
-        <p class="qen" lang="en">True or False: when utilizing HTTPS, all data sent across the session will appear as TLS Application data?</p>
-        <p class="qes">Verdadero o Falso: al utilizar HTTPS, ¿todos los datos enviados a través de la sesión aparecerán como datos de aplicación TLS?</p>
-        <div class="row">
-          <span class="qlab l-an">Respuesta</span>
-          <span class="ans">True</span>
-        </div>
-        <div class="why-wrap">
-          <span class="qlab l-wy">Por qué</span>
-          <div class="why">El módulo lo dice literal: una vez establecida la sesión, <b>todos los datos y métodos se envían a través de la conexión TLS y aparecen como TLS Application Data</b>. Por eso en Wireshark, dentro de HTTPS solo ves bytes cifrados.<br><br><b>Matiz para tu análisis:</b> los mensajes del handshake (ClientHello, certificados x.509) aparecen como <em>Handshake de TLS</em>, no como Application Data — pero los datos de la aplicación, sí. Y por debajo sigue viéndose el TCP con sus ACK por el 443: el cifrado de TLS no oculta el handshake TCP.</div>
-        </div>
-      </div>
-
-    </div>
-
-
-
-    <div class="warn">
-      <span class="mi" aria-hidden="true">info</span>
-      <span><b>Resumen de trampas de formato:</b> las preguntas de número piden solo el número (<code>7</code>, <code>4</code>, <code>3</code>, <code>80</code>, <code>445</code>). La de FTP exige <b>espacio</b> entre los dos puertos: <code>20 21</code>. Y la de MAC exige el <b>guion</b> y la palabra exacta: <code>MAC-address</code>.</span>
-    </div>
-
-    <div class="card" style="margin-top:22px;padding:18px 20px">
-      <h2 style="margin-bottom:8px">Fuentes para seguir estudiando</h2>
-      <p class="sub" style="margin-bottom:12px">Las respuestas del quiz se contrastaron con documentación del protocolo. El texto del módulo es la referencia para el formato exacto de las respuestas; estas fuentes ayudan a entender el porqué.</p>
-      <ul style="padding-left:20px;color:var(--muted);font-size:13.5px">
-        <li><a href="https://datatracker.ietf.org/doc/html/rfc959" target="_blank" rel="noopener">RFC 959 — File Transfer Protocol</a>: canales de control/datos y modos activo y pasivo.</li>
-        <li><a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml" target="_blank" rel="noopener">IANA Service Name and Port Number Registry</a>: puertos registrados como HTTP, HTTPS y FTP.</li>
-        <li><a href="https://datatracker.ietf.org/doc/html/rfc7231#section-4.3.1" target="_blank" rel="noopener">RFC 7231, sección 4.3.1</a>: el método <code>GET</code> solicita la representación del recurso.</li>
-        <li><a href="https://datatracker.ietf.org/doc/html/rfc2818" target="_blank" rel="noopener">RFC 2818 — HTTP Over TLS</a>: HTTPS es HTTP protegido mediante TLS.</li>
-        <li><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol-and-cifs-protocol-overview" target="_blank" rel="noopener">Microsoft — SMB and CIFS overview</a>: SMB directo sobre TCP y el puerto 445.</li>
-      </ul>
-    </div>
-
-    <div class="fix">
-      <div class="fixh">
-        <span class="mi" aria-hidden="true">rule</span>
-        Si una respuesta correcta te sale como incorrecta
-      </div>
-      <p class="sub" style="margin:0 0 16px">El formulario de HTB Academy tiene bugs conocidos: rechaza respuestas que son correctas. No cambies de respuesta, cambia cómo la envías.</p>
-      <ol class="fixol">
-        <li><b>Escríbela a mano, no la pegues.</b> Es la causa nº1. Al pegar se cuelan espacios invisibles, saltos de línea o caracteres raros que el corrector no tolera. Selecciona todo el campo, bórralo del todo y teclea la respuesta.</li>
-        <li><b>Sin espacios ni punto final.</b> Ni un espacio delante ni detrás, y nada de punto al final. Un espacio suelto ya cuenta como incorrecto.</li>
-        <li><b>Prueba en minúscula.</b> Algunas respuestas de HTB distinguen mayúsculas. Si <code>UDP</code> falla, prueba <code>udp</code>.</li>
-        <li><b>Cierra sesión y vuelve a entrar.</b> Es el arreglo que más se repite en el foro de HTB: la respuesta idéntica, rechazada ayer, se acepta después de re-loguearte. La sesión caducada es el motivo más común.</li>
-        <li><b>Recarga fuerte y limpia el campo.</b> Ctrl+Shift+R, borra el contenido del campo con Supr y reenvía. Desactiva bloqueadores de anuncios y gestores de contraseñas: algunos inyectan scripts en la página.</li>
-      </ol>
-    </div>
-  </section>
+  <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>El <b>modo activo es el método por defecto</b>. Funciona así: el cliente manda el comando <code>PORT</code> diciendo qué puerto usar para los datos, y es el <b>servidor</b> el que se conecta de vuelta hacia el cliente.<br><br>El modo pasivo (<code>PASV</code>) es la alternativa: ahí es el cliente quien se conecta al servidor. Existe justo para funcionar detrás de NAT y firewalls, donde el servidor no puede alcanzarte.<br><br>Si <code>Active</code> te lo marca mal, prueba <code>active mode</code>.</li><li>El <b>21</b> es el canal de <b>comandos</b> (USER, PASS, LIST, RETR…) y el <b>20</b> es el puerto tradicional del canal de <b>datos en modo activo</b>. En modo pasivo, el servidor anuncia un puerto de datos negociado, pero la respuesta que pide este quiz sigue siendo <code>20 21</code>.<br><br>La plataforma los pide separados por un espacio y en ese orden: <code>20 21</code>. Si escribes <code>2021</code> sin espacio, lo marca como incorrecto aunque los números sean correctos.</li><li>El SMB moderno se mueve <b>directamente sobre TCP</b>. NetBIOS por UDP 137/138 es el mecanismo <b>antiguo</b>; hoy también existe NetBIOS sobre TCP en el 139 e incluso SMB sobre QUIC.<br><br>En una captura actual verás el <b>puerto 445</b> y un handshake de tres vías normal de TCP. SMB está orientado a conexión y además exige autenticación del usuario antes de dejarle tocar el recurso.</li><li>El <b>445</b> es SMB directo sobre TCP. Antes SMB depended de NetBIOS: UDP 137 y 138, y 139 por TCP. Con el 445 el tráfico ya no necesita NetBIOS.<br><br>No los confundas: <b>137, 138 y 139 son NetBIOS</b>; el 445 es SMB moderno. Si en una captura ves 139, es SMB legacy.</li><li>HTTP usa el puerto <b>80</b>, y el <b>8080</b> es su puerto alternativo registrado (<code>http-alt</code>).<br><br>El puerto que más verás en el mundo es el <b>443</b>, pero ese es de HTTPS, no de HTTP. Es la confusión más frecuente del capítulo: si te piden el puerto de HTTP y respondes 443, en realidad estás respondiendo la pregunta de HTTPS.</li><li>GET es el método más utilizado: <b>solicita información y contenido</b> y devuelve el cuerpo del mensaje.<br><br>HEAD es el parecido: mismo tipo de petición pero <b>sin el cuerpo</b> — por eso se considera «seguro» y sirve para averiguar información y estado del servidor sin descargar nada.<br><br>Y para separar los otros dos: <b>POST</b> crea entidades secundarias en la URI (un comentario, un mensaje), mientras que <b>PUT</b> crea o actualiza el objeto en esa misma URI.</li><li>HTTPS es HTTP transportado dentro de <b>TLS</b> (SSL es el antecesor). TLS protege la conversación de aplicación: el GET, el POST, la sesión y las cookies ya no viajan legibles por la red.<br><br>Sus puertos habituales son el <b>443</b> y el alternativo <b>8443</b>. Antes de TLS, alguien que pudiera observar la misma LAN podía leer el tráfico web; cifrarlo dificulta esa interceptación y ayuda a detectar modificaciones.</li><li>El módulo lo dice literal: una vez establecida la sesión, <b>todos los datos y métodos se envían a través de la conexión TLS y aparecen como TLS Application Data</b>. Por eso en Wireshark, dentro de HTTPS solo ves bytes cifrados.<br><br><b>Matiz para tu análisis:</b> los mensajes del handshake (ClientHello, certificados x.509) aparecen como <em>Handshake de TLS</em>, no como Application Data — pero los datos de la aplicación, sí. Y por debajo sigue viéndose el TCP con sus ACK por el 443: el cifrado de TLS no oculta el handshake TCP.</li></ul></section>
 
   <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-network-traffic-analysis-seccion-2.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 2</b></span></a><span class="section-position">3 <span>/</span> 15 secciones</span><a class="section-pager-btn next" href="intro-to-network-traffic-analysis-seccion-4.html"><span><small>Siguiente sección</small><b>Sección 4</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
 

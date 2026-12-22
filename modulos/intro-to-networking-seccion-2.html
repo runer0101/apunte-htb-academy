@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Networking</div>
     <h1>El Modelo OSI (Capas 1-4)</h1>
     <p class="lede">Estudio de las capas inferiores del modelo Open Systems Interconnection: Física, Enlace de Datos, Red y Transporte.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 2</b> de 15</span><span class="pill">OSI 1-4</span><span class="pill">Física a Transporte</span><span class="pill">PDUs</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 2</b> de 15</span><span class="pill">OSI 1-4</span><span class="pill">Física a Transporte</span><span class="pill">PDUs</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">2 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 2 de 15"><i style="width:13.3%"></i></div>
-      <div class="track-legend">Sección 2 de 15 del módulo NET — El Modelo OSI (Capas 1-4) (3 preguntas).</div>
+      <div class="track-legend">Sección 2 de 15 del módulo NET — El Modelo OSI (Capas 1-4).</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec2">Sección 2 <span>El Modelo OSI (Capas 1-4)</span></div>
       <section><h2>Las cuatro capas inferiores del modelo OSI</h2><p class="sub">El modelo OSI de la ISO divide las funciones de comunicación en 7 niveles abstractos. Las capas 1 a 4 se encargan del transporte físico, local, lógico y de extremo a extremo de los datos.</p><div class="uses"><div class="use"><span class="ic">L1</span><p><b>Capa Física (Physical).</b> Transmisión de bits brutos sobre medios físicos (voltajes, pulsos de luz en fibra óptica, ondas de radio). Dispositivos: cables, repetidores, transceptores.</p></div><div class="use"><span class="ic">L2</span><p><b>Capa de Enlace (Data Link).</b> Transferencia confiable de tramas (frames) entre nodos de un mismo enlace. Direcciones físicas MAC, detección de errores y control de acceso al medio (CSMA/CD). Dispositivos: switches, bridges.</p></div><div class="use"><span class="ic">L3</span><p><b>Capa de Red (Network).</b> Direccionamiento lógico global (IP) y enrutamiento de paquetes a través de múltiples redes intermedias. Dispositivos: routers, switches L3.</p></div><div class="use"><span class="ic">L4</span><p><b>Capa de Transporte (Transport).</b> Comunicación de extremo a extremo entre aplicaciones. Segmentación, control de flujo, multiplexación por puertos y confiabilidad (TCP/UDP).</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q2-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">Which layer of the OSI model is responsible for routing packets based on IP addresses?</p>
-  <p class="qes">¿Qué capa del modelo OSI es responsable de enrutar paquetes basándose en direcciones IP?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Network</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">La <b>Capa de Red (Network layer, Capa 3)</b> gestiona el direccionamiento lógico mediante direcciones IP (IPv4 e IPv6) y determina la mejor ruta entre redes heterogéneas.<br><br><b>Detalle técnico:</b><br>• Los routers operan en esta capa inspeccionando las cabeceras IP para consultar sus tablas de enrutamiento y reenviar los paquetes.<br>• La unidad de datos (PDU) en la capa 3 se denomina <b>paquete</b> (packet).</div></div>
-</div><div class="qb" id="q2-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">What is the Protocol Data Unit (PDU) at the Transport layer when using TCP?</p>
-  <p class="qes">¿Cuál es la Unidad de Datos de Protocolo (PDU) en la capa de Transporte cuando se utiliza TCP?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Segment</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">En la Capa de Transporte (Capa 4), cuando se emplea TCP, los bloques de datos con su cabecera TCP se denominan <b>segmentos</b> (segments).<br><br><b>PDU por capa:</b><br>• Capa 4 (TCP): <b>Segment</b><br>• Capa 4 (UDP): <b>Datagram</b><br>• Capa 3 (Red): <b>Packet</b><br>• Capa 2 (Enlace): <b>Frame</b><br>• Capa 1 (Física): <b>Bits</b></div></div>
-</div><div class="qb" id="q2-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">At which OSI layer does a standard network switch operate?</p>
-  <p class="qes">¿En qué capa del modelo OSI opera un switch de red estándar?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Data Link</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Un conmutador de red tradicional (switch L2) opera en la <b>Capa de Enlace de Datos (Data Link layer, Capa 2)</b>.<br><br><b>Mecanismo:</b><br>• Lee la cabecera de la trama Ethernet para identificar la dirección MAC de origen (y registrarla en su tabla CAM) y la MAC de destino para reenviar la trama únicamente por el puerto físico correspondiente.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>La <b>Capa de Red (Network layer, Capa 3)</b> gestiona el direccionamiento lógico mediante direcciones IP (IPv4 e IPv6) y determina la mejor ruta entre redes heterogéneas.<br><br><b>Detalle técnico:</b><br>• Los routers operan en esta capa inspeccionando las cabeceras IP para consultar sus tablas de enrutamiento y reenviar los paquetes.<br>• La unidad de datos (PDU) en la capa 3 se denomina <b>paquete</b> (packet).</li><li>En la Capa de Transporte (Capa 4), cuando se emplea TCP, los bloques de datos con su cabecera TCP se denominan <b>segmentos</b> (segments).<br><br><b>PDU por capa:</b><br>• Capa 4 (TCP): <b>Segment</b><br>• Capa 4 (UDP): <b>Datagram</b><br>• Capa 3 (Red): <b>Packet</b><br>• Capa 2 (Enlace): <b>Frame</b><br>• Capa 1 (Física): <b>Bits</b></li><li>Un conmutador de red tradicional (switch L2) opera en la <b>Capa de Enlace de Datos (Data Link layer, Capa 2)</b>.<br><br><b>Mecanismo:</b><br>• Lee la cabecera de la trama Ethernet para identificar la dirección MAC de origen (y registrarla en su tabla CAM) y la MAC de destino para reenviar la trama únicamente por el puerto físico correspondiente.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-1.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 1</b></span></a><span class="section-position">2 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-3.html"><span><small>Siguiente sección</small><b>Sección 3</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

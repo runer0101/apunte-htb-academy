@@ -30,11 +30,11 @@
     <div class="eyebrow">HTB Academy · Penetration Testing Process</div>
     <h1>Recolección de Información</h1>
     <p class="lede">Reconocer la superficie de ataque empieza por fuentes públicas y continúa con el escaneo y la enumeración de servicios.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 8</b> de 15</span><span class="pill">OSINT</span><span class="pill">Nmap</span><span class="pill">Enumeración</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 8</b> de 15</span><span class="pill">OSINT</span><span class="pill">Nmap</span><span class="pill">Enumeración</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">8 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 8 de 15"><i style="width:53.3%"></i></div>
-      <div class="track-legend">Sección 8 de 15 del módulo PT — Information Gathering (3 preguntas).</div>
+      <div class="track-legend">Sección 8 de 15 del módulo PT — Information Gathering.</div>
     </div>
   </div>
 
@@ -49,25 +49,7 @@
     <div>
       <div class="part" id="sec8">Sección 8 <span>Information Gathering</span></div>
       <section><h2>OSINT, escaneo y enumeración</h2><p class="sub">La recolección de información reúne datos públicos (OSINT) sin tocar el objetivo y después escanea y enumera los servicios expuestos.</p><div class="uses"><div class="use"><span class="ic">OSINT</span><p><b>Pasivo.</b> WHOIS, registros DNS (A, AAAA, MX, TXT, NS), <b>Certificate Transparency</b> (<code>crt.sh</code>) para subdominios, <b>Shodan</b>/Censys y Google dorking (<code>site:</code>, <code>filetype:</code>, <code>inurl:</code>).</p></div><div class="use"><span class="ic">NMAP</span><p><b>Nmap.</b> Por defecto escanea los <b>1.000 puertos TCP</b> más comunes. Opciones clave: <code>-sS</code> SYN, <code>-sT</code> connect, <code>-sV</code> versiones, <code>-sC</code> scripts por defecto, <code>-p-</code> los 65535 puertos, <code>-Pn</code> sin ping, <code>-oA</code> tres formatos de salida.</p></div><div class="use"><span class="ic">445</span><p><b>SMB.</b> Puertos <b>445/TCP</b> (directo) y 139/TCP (NetBIOS). Herramientas: <code>smbclient -L //IP</code>, <code>enum4linux-ng -A</code>; scripts NSE <code>smb-enum-shares</code> y <code>smb-os-discovery</code>.</p></div><div class="use"><span class="ic">53</span><p><b>DNS y SNMP.</b> DNS en <b>53/UDP</b> y TCP (la transferencia de zona <code>AXFR</code> mal configurada copia todos los registros); SNMP en <b>161/UDP</b> con comunidades como <code>public</code>.</p></div><div class="use"><span class="ic">HTTP</span><p><b>Web y directorios.</b> HTTP 80 y HTTPS 443; <code>ffuf -u URL/FUZZ -w lista -mc 200 -fc 404 -fs tamaño</code> y <code>gobuster dir -u URL -w lista -x php,html</code>.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q8-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">Which Nmap scan sends raw SYN packets without completing the TCP three-way handshake?</p>
-  <p class="qes">¿Qué escaneo de Nmap envía paquetes SYN sin completar el handshake TCP de tres vías?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">-sS</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El escaneo <b>TCP SYN (-sS)</b> es semiconectado y más sigiloso porque nunca completa la conexión TCP.</div></div>
-</div><div class="qb" id="q8-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">Which Nmap option scans all 65535 TCP ports?</p>
-  <p class="qes">¿Qué opción de Nmap escanea los 65535 puertos TCP?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">-p-</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><b><code>-p-</code></b> es la forma abreviada de <code>-p 1-65535</code>: escanea todos los puertos TCP.</div></div>
-</div><div class="qb" id="q8-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">Which TCP port does SMB use directly (without NetBIOS)?</p>
-  <p class="qes">¿Qué puerto TCP usa SMB directamente (sin NetBIOS)?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">445</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">SMB sobre TCP usa el puerto <b>445</b>; el puerto 139 corresponde a SMB sobre NetBIOS.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>El escaneo <b>TCP SYN (-sS)</b> es semiconectado y más sigiloso porque nunca completa la conexión TCP.</li><li><b><code>-p-</code></b> es la forma abreviada de <code>-p 1-65535</code>: escanea todos los puertos TCP.</li><li>SMB sobre TCP usa el puerto <b>445</b>; el puerto 139 corresponde a SMB sobre NetBIOS.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-penetration-testing-seccion-7.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 7</b></span></a><span class="section-position">8 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-penetration-testing-seccion-9.html"><span><small>Siguiente sección</small><b>Sección 9</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

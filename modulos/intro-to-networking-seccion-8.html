@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Networking</div>
     <h1>Direccionamiento MAC y Capa de Enlace</h1>
     <p class="lede">Direcciones físicas de 48 bits, división OUI frente a identificador de dispositivo, y técnicas de suplantación (spoofing).</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 8</b> de 15</span><span class="pill">MAC 48 bits</span><span class="pill">OUI</span><span class="pill">macchanger</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 8</b> de 15</span><span class="pill">MAC 48 bits</span><span class="pill">OUI</span><span class="pill">macchanger</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">8 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 8 de 15"><i style="width:53.3%"></i></div>
-      <div class="track-legend">Sección 8 de 15 del módulo NET — Direccionamiento MAC y Capa de Enlace (3 preguntas).</div>
+      <div class="track-legend">Sección 8 de 15 del módulo NET — Direccionamiento MAC y Capa de Enlace.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec8">Sección 8 <span>Direccionamiento MAC y Capa de Enlace</span></div>
       <section><h2>Anatomía de una dirección física MAC</h2><p class="sub">La dirección de Control de Acceso al Medio (MAC) es un identificador único grabado en la tarjeta de red (NIC).</p><div class="uses"><div class="use"><span class="ic">OUI</span><p><b>Organizationally Unique Identifier.</b> Primeros 24 bits (3 octetos), asignados por el IEEE a cada fabricante (ej: Intel, Cisco, Apple).</p></div><div class="use"><span class="ic">NIC</span><p><b>Device Identifier.</b> Últimos 24 bits (3 octetos), número de serie único asignado por el fabricante a la tarjeta.</p></div><div class="use"><span class="ic">HEX</span><p><b>Formato.</b> 12 dígitos hexadecimales separados en pares: <code>00:1A:2B:3C:4D:5E</code>.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q8-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">How many bits make up a standard MAC address?</p>
-  <p class="qes">¿Cuántos bits componen una dirección MAC estándar?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">48</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Una dirección MAC Ethernet consta de <b>48 bits</b> (6 octetos o bytes), usualmente representados en pares hexadecimales.</div></div>
-</div><div class="qb" id="q8-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">What do the first 24 bits (3 octets) of a MAC address represent?</p>
-  <p class="qes">¿Qué representan los primeros 24 bits (3 octetos) de una dirección MAC?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">OUI</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Representan el <b>OUI (Organizationally Unique Identifier)</b>, código asignado por el organismo regulador IEEE que identifica al fabricante del hardware de red.</div></div>
-</div><div class="qb" id="q8-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">What CLI tool in Linux can be used to easily spoof a network interface MAC address?</p>
-  <p class="qes">¿Qué herramienta de terminal en Linux se puede usar para suplantar fácilmente la MAC de una interfaz?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">macchanger</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why"><code>macchanger</code> es la utilidad clásica en distribuciones de seguridad como Kali Linux para visualizar, alterar o generar una dirección MAC aleatoria en cualquier interfaz de red.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>Una dirección MAC Ethernet consta de <b>48 bits</b> (6 octetos o bytes), usualmente representados en pares hexadecimales.</li><li>Representan el <b>OUI (Organizationally Unique Identifier)</b>, código asignado por el organismo regulador IEEE que identifica al fabricante del hardware de red.</li><li><code>macchanger</code> es la utilidad clásica en distribuciones de seguridad como Kali Linux para visualizar, alterar o generar una dirección MAC aleatoria en cualquier interfaz de red.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-7.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 7</b></span></a><span class="section-position">8 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-9.html"><span><small>Siguiente sección</small><b>Sección 9</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

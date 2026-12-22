@@ -32,11 +32,11 @@
     <div class="eyebrow">HTB Academy · Introduction to Networking</div>
     <h1>Puertos y Sockets de Red</h1>
     <p class="lede">Identificación de servicios por puerto (0-65535), puertos bien conocidos (Well-Known) y definición de sockets.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 12</b> de 15</span><span class="pill">Puertos</span><span class="pill">Well-Known</span><span class="pill">Sockets</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 12</b> de 15</span><span class="pill">Puertos</span><span class="pill">Well-Known</span><span class="pill">Sockets</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">12 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 12 de 15"><i style="width:80.0%"></i></div>
-      <div class="track-legend">Sección 12 de 15 del módulo NET — Puertos y Sockets de Red (3 preguntas).</div>
+      <div class="track-legend">Sección 12 de 15 del módulo NET — Puertos y Sockets de Red.</div>
     </div>
   </div>
 
@@ -53,25 +53,7 @@
     <div>
       <div class="part" id="sec12">Sección 12 <span>Puertos y Sockets de Red</span></div>
       <section><h2>Clasificación de puertos por la IANA</h2><p class="sub">Un puerto de 16 bits permite a un sistema operativo multiplexar miles de conexiones simultáneas.</p><div class="uses"><div class="use"><span class="ic">0-1k</span><p><b>Well-Known Ports (0 a 1023).</b> Servicios del sistema y estándares reconocidos (HTTP 80, HTTPS 443, SSH 22, DNS 53, SMB 445).</p></div><div class="use"><span class="ic">Reg</span><p><b>Registered Ports (1024 a 49151).</b> Registrados por empresas y aplicaciones específicas (MySQL 3306, RDP 3389, PostgreSQL 5432).</p></div><div class="use"><span class="ic">Dyn</span><p><b>Dynamic/Ephemeral Ports (49152 a 65535).</b> Asignados aleatoriamente a clientes para conexiones salientes temporales.</p></div></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q12-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What default port is used by the Secure Shell (SSH) protocol?</p>
-  <p class="qes">¿Qué puerto por defecto utiliza el protocolo Secure Shell (SSH)?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">22</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El protocolo <b>SSH</b> utiliza el puerto TCP estándar <b>22</b> para proporcionar administración remota segura y sesiones de consola cifradas.</div></div>
-</div><div class="qb" id="q12-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">What is the combination of an IP address and a port number called?</p>
-  <p class="qes">¿Cómo se llama la combinación de una dirección IP y un número de puerto?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Socket</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Un <b>Socket</b> es el endpoint lógico de comunicación definido por la pareja <code>IP:Puerto</code> (por ejemplo, <code>192.168.1.10:443</code>).</div></div>
-</div><div class="qb" id="q12-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">What is the maximum possible port number in TCP and UDP?</p>
-  <p class="qes">¿Cuál es el número de puerto máximo posible en TCP y UDP?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">65535</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El campo de puerto en las cabeceras TCP y UDP tiene una longitud de 16 bits, lo que permite un rango de 0 a $2^{16}-1 = $ <b>65535</b>.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>El protocolo <b>SSH</b> utiliza el puerto TCP estándar <b>22</b> para proporcionar administración remota segura y sesiones de consola cifradas.</li><li>Un <b>Socket</b> es el endpoint lógico de comunicación definido por la pareja <code>IP:Puerto</code> (por ejemplo, <code>192.168.1.10:443</code>).</li><li>El campo de puerto en las cabeceras TCP y UDP tiene una longitud de 16 bits, lo que permite un rango de 0 a $2^{16}-1 = $ <b>65535</b>.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-networking-seccion-11.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 11</b></span></a><span class="section-position">12 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-networking-seccion-13.html"><span><small>Siguiente sección</small><b>Sección 13</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>

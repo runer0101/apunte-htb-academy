@@ -30,11 +30,11 @@
     <div class="eyebrow">HTB Academy · Penetration Testing Process</div>
     <h1>Proof-of-Concept</h1>
     <p class="lede">Un PoC prueba que la vulnerabilidad es real y explotable, con el mínimo impacto y pasos que el cliente puede reproducir.</p>
-    <div class="hero-meta"><span class="pill"><b>Sección 13</b> de 15</span><span class="pill">PoC</span><span class="pill">Evidencia</span><span class="pill">Impacto</span><a class="pill pill-action" href="#preguntas">Ir a preguntas <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
+    <div class="hero-meta"><span class="pill"><b>Sección 13</b> de 15</span><span class="pill">PoC</span><span class="pill">Evidencia</span><span class="pill">Impacto</span><a class="pill pill-action" href="#notas">Ideas clave <span class="mi" aria-hidden="true">arrow_downward</span></a></div>
     <div class="track">
       <div class="track-h"><span class="tt">Progreso del módulo</span><span class="tn">13 / 15 secciones</span></div>
       <div class="track-bar" role="img" aria-label="Sección 13 de 15"><i style="width:86.7%"></i></div>
-      <div class="track-legend">Sección 13 de 15 del módulo PT — Proof-of-Concept (3 preguntas).</div>
+      <div class="track-legend">Sección 13 de 15 del módulo PT — Proof-of-Concept.</div>
     </div>
   </div>
 
@@ -49,25 +49,7 @@
     <div>
       <div class="part" id="sec13">Sección 13 <span>Proof-of-Concept</span></div>
       <section><h2>Demostrar el hallazgo con evidencia reproducible</h2><p class="sub">Un proof-of-concept (PoC) es la evidencia mínima y reproducible de que una vulnerabilidad se puede explotar; se documenta sin causar daño innecesario.</p><div class="uses"><div class="use"><span class="ic">01</span><p><b>Qué demuestra.</b> Un PoC prueba que el hallazgo es real y explotable, no teórico: captura, salida del comando o petición que lo confirma.</p></div><div class="use"><span class="ic">02</span><p><b>Mínimo impacto.</b> Se usa la prueba más pequeña posible (un <code>id</code>, un archivo de prueba, una lectura controlada) y nunca se dañan datos ni servicios.</p></div><div class="use"><span class="ic">03</span><p><b>Reproducible.</b> Incluye pasos exactos, comandos, versiones y peticiones para que el equipo del cliente pueda repetirlo y verificar la corrección.</p></div><div class="use"><span class="ic">04</span><p><b>Evidencia.</b> Capturas con fecha, salidas de terminal, identificadores de petición y notas de lo observado en cada paso.</p></div><div class="use"><span class="ic">05</span><p><b>Impacto.</b> Explica qué podría conseguir un atacante real con ese acceso (confidencialidad, integridad, disponibilidad) y por qué importa al negocio.</p></div></div><div class="warn"><span class="mi" aria-hidden="true">info</span><span><b>Cuidado:</b> un PoC que borra datos, tumba un servicio o exfiltra información real sin autorización deja de ser evidencia y se convierte en un incidente.</span></div></section>
-      <section id="preguntas"><h2>Preguntas de comprobación</h2><div class="inter"><b>Cómo usar estas tarjetas:</b> pulsa <b>Ocultar respuestas</b> para poner a prueba tus conocimientos. Pulsa cada tarjeta para revelar la respuesta y la explicación técnica detallada, o usa <b>copiar</b> para trasladar la respuesta exacta a HTB Academy.</div><div class="qb" id="q13-1">
-  <div class="qtop"><span class="qnum">Q1</span></div>
-  <p class="qen" lang="en">What is the purpose of a proof of concept in a penetration test?</p>
-  <p class="qes">¿Cuál es el propósito de un proof of concept en una prueba de penetración?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Demonstrate that a vulnerability is real and exploitable</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El <b>PoC</b> demuestra con evidencia que la vulnerabilidad existe y es explotable, no solo que un escáner la reportó.</div></div>
-</div><div class="qb" id="q13-2">
-  <div class="qtop"><span class="qnum">Q2</span></div>
-  <p class="qen" lang="en">What should every proof of concept include to be reproducible?</p>
-  <p class="qes">¿Qué debe incluir todo proof of concept para ser reproducible?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">Exact steps, commands and evidence</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">Pasos exactos, comandos y evidencia permiten al cliente repetir la prueba y verificar la corrección.</div></div>
-</div><div class="qb" id="q13-3">
-  <div class="qtop"><span class="qnum">Q3</span></div>
-  <p class="qen" lang="en">Why should a proof of concept avoid affecting production data?</p>
-  <p class="qes">¿Por qué un proof of concept debe evitar afectar datos de producción?</p>
-  <div class="row"><span class="qlab l-an">Respuesta</span><span class="ans">To avoid operational impact</span></div>
-  <div class="why-wrap"><span class="qlab l-wy">Por qué</span><div class="why">El pentest debe minimizar el impacto; dañar datos o servicios convierte la prueba en un incidente real.</div></div>
-</div></section>
+      <section id="notas"><h2>Ideas clave</h2><p class="sub">Resumen con palabras propias de los puntos que conviene retener de esta sección.</p><ul class="lista"><li>El <b>PoC</b> demuestra con evidencia que la vulnerabilidad existe y es explotable, no solo que un escáner la reportó.</li><li>Pasos exactos, comandos y evidencia permiten al cliente repetir la prueba y verificar la corrección.</li><li>El pentest debe minimizar el impacto; dañar datos o servicios convierte la prueba en un incidente real.</li></ul></section>
       <nav class="section-pager" aria-label="Navegación entre secciones"><a class="section-pager-btn" href="intro-to-penetration-testing-seccion-12.html"><span class="pager-arrow icon-prev mi" aria-hidden="true">arrow_back</span><span><small>Anterior sección</small><b>Sección 12</b></span></a><span class="section-position">13 <span>/</span> 15 secciones</span><a class="section-pager-btn" href="intro-to-penetration-testing-seccion-14.html"><span><small>Siguiente sección</small><b>Sección 14</b></span><span class="pager-arrow icon-next mi" aria-hidden="true">arrow_forward</span></a></nav>
     </div>
   </div>
