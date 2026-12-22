@@ -151,7 +151,8 @@ Colores de las capas del modelo OSI. Solo existen en `:root`: el tema oscuro los
 ## Tipografía
 
 Dos familias, servidas por Google Fonts desde `index.html` (`Outfit:wght@400;500;600;700` y
-`JetBrains+Mono:wght@400;500`). El CSS no declara variables de tipografía: las pilas que siguen son
+`JetBrains+Mono:wght@400;500`), más `Material Symbols Rounded` para los iconos (`.mi` y el icono de
+tema `.theme-icon::before`). El CSS no declara variables de tipografía: las pilas que siguen son
 las literales de `assets/css/style.css`.
 
 ### Familias
@@ -160,7 +161,6 @@ las literales de `assets/css/style.css`.
 | --- | --- | --- |
 | `--font-sans` | `'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif` | `body` en `assets/css/style.css` |
 | `--font-mono` | `'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace` | `code`, `.mono` en `assets/css/style.css` |
-| `--font-symbols` | `'Symbols Nerd Font'` | `@font-face` local (`assets/fonts/SymbolsNerdFont-Regular.ttf`); solo para el icono de tema (`.theme-icon`) |
 
 ### Escala
 
@@ -296,7 +296,6 @@ Una línea de regla por componente. Los tokens citados son los de `assets/css/st
 | `assets/css/style.css` → `:root` | Tokens del tema claro (sección «1. Design tokens»): 50 variables. |
 | `assets/css/style.css` → `[data-theme="dark"]` | Tokens del tema oscuro (sección «1. Design tokens»): 34 variables redefinidas. |
 | `assets/css/style.css` → `body`, `code`, `.mono` | Pilas tipográficas (`--font-sans`, `--font-mono`). |
-| `assets/css/style.css` → `@font-face` | Fuente local `Symbols Nerd Font` (`assets/fonts/SymbolsNerdFont-Regular.ttf`), solo para el icono de tema. |
 | `assets/css/style.css` → secciones «2. Reset» a «24. Pulido visual global» | Reglas de componente reproducidas en el tablero. |
 | `assets/css/style.css` → sección «26. Accesibilidad» | `prefers-reduced-motion`, `forced-colors` y reglas de foco. |
 | `index.html` → `<link>` de Google Fonts | `Outfit:wght@400;500;600;700` y `JetBrains+Mono:wght@400;500`. |
@@ -319,4 +318,5 @@ puede mostrar ambos temas a la vez.
 | 2026-11-21 | `--maxw` es responsive | `--maxw` pasa de `1040px` a `960px` (≤1200px), `920px` (≤1080px) y `100%` (≤980px). El valor de referencia documentado es `1040px`. |
 | 2026-12-22 | Reconciliación con el CSS vigente | El rediseño dejó el inventario en **50 variables** en `:root` y **34** en `[data-theme="dark"]` (37 y 30 de color). `--faint` claro pasa a `#5d706a`; `--surface-3`, `--amber`, `--shadow-xl` y `--r-xl` ya no existen en el CSS y se retiraron del documento y del tablero; se documentan `--gutter` (`clamp(14px,3.2vw,24px)`) y `--r-2xs` (6px). Las tablas de tokens, `system.html` y este documento vuelven a coincidir literalmente con `assets/css/style.css`. |
 | 2026-12-22 | `--maxw` y `--gutter` reales | `--maxw` pasa a `1000px` (≤1280px), `940px` (≤1120px) y `100%` (≤980px); en `≤560px` se fija `--maxw:100%` y `--gutter:14px`. Corrige la fila anterior, que citaba valores que el CSS no aplica. |
+| 2026-12-22 | Iconos Material Symbols y tema | Los iconos dibujados a mano (SVG en línea, flechas CSS, glifos ◈/☰ y los SVG ocultos del tema) se sustituyeron por Material Symbols Rounded (`.mi`). El icono claro/oscuro usa `light_mode`/`dark_mode` en `.theme-icon::before`; se retiró `@font-face` de Symbols Nerd Font porque ya no se usa en el sitio. |
 | 2026-12-22 | Contraste resuelto (AA) | El velo de `.btn-pri` sube de `.45` a `.50`: texto blanco sobre cada parada del degradado = **5.39–7.79:1** en tema claro y **4.57–7.16:1** en oscuro (antes 4.03:1 quedaba por debajo de AA en oscuro). `--faint` sobre `--surface` mide **5.26:1** en claro y **5.23:1** en oscuro. El par de `--on-accent` que el tablero mide es sobre `--accent-ink` (su uso real en el CSS): **6.81:1** en claro y **10.41:1** en oscuro; ya no se lista `--on-accent` sobre `--accent`. |
