@@ -8,8 +8,8 @@ componente que se derivan de ellos.
   `[data-theme="dark"]` (tema oscuro).
 - **Tablero visual:** [`system.html`](system.html) (mismo directorio), renderiza los mismos tokens
   en claro y en oscuro.
-- **Inventario:** 52 variables CSS (`52` en `:root`, de las cuales `37` se redefinen en
-  `[data-theme="dark"]`): 39 de color, 7 de radio, 5 de sombra/foco y 1 de layout.
+- **Inventario:** 50 variables CSS (`50` en `:root`, de las cuales `34` se redefinen en
+  `[data-theme="dark"]`): 37 de color, 7 de radio, 4 de sombra/foco y 2 de layout.
 
 Regla de mantenimiento: si cambia un token en `assets/css/style.css`, se actualizan las dos
 fuentes (`system.md` y `system.html`) en el mismo cambio y se anota en el [Log](#log).
@@ -20,7 +20,7 @@ Cada token aparece con su valor del tema claro (origen `:root`) y, cuando existe
 
 ### Superficies
 
-Fondo y tres niveles de superficie (contenedores, tarjetas, bandas secundarias).
+Fondo y dos niveles de superficie (contenedores y bandas secundarias).
 
 | Token | Valor | Origen |
 | --- | --- | --- |
@@ -30,8 +30,6 @@ Fondo y tres niveles de superficie (contenedores, tarjetas, bandas secundarias).
 | `--surface` | `#111619` | `[data-theme="dark"]` |
 | `--surface-2` | `#f7faf9` | `:root` |
 | `--surface-2` | `#151b1f` | `[data-theme="dark"]` |
-| `--surface-3` | `#edf3f1` | `:root` |
-| `--surface-3` | `#1b2226` | `[data-theme="dark"]` |
 
 ### Líneas y bordes
 
@@ -56,7 +54,7 @@ Jerarquía de tres niveles sobre superficies claras u oscuras.
 | `--ink` | `#e9edef` | `[data-theme="dark"]` |
 | `--muted` | `#4c5d58` | `:root` |
 | `--muted` | `#a2b0b6` | `[data-theme="dark"]` |
-| `--faint` | `#6d807a` | `:root` |
+| `--faint` | `#5d706a` | `:root` |
 | `--faint` | `#7c8c93` | `[data-theme="dark"]` |
 
 ### Acento (verde)
@@ -86,8 +84,6 @@ Estados de advertencia y contenido que puede inducir a error.
 
 | Token | Valor | Origen |
 | --- | --- | --- |
-| `--amber` | `#e08700` | `:root` |
-| `--amber` | `#f5a623` | `[data-theme="dark"]` |
 | `--amber-ink` | `#7a4a06` | `:root` |
 | `--amber-ink` | `#fcd34d` | `[data-theme="dark"]` |
 | `--amber-mid` | `#b45309` | `:root` |
@@ -230,11 +226,11 @@ Escala de radios declarada en `:root`. El tema oscuro no redefine ninguno.
 
 | Token | Valor | Origen |
 | --- | --- | --- |
+| `--r-2xs` | `6px` | `:root` |
 | `--r-xs` | `8px` | `:root` |
 | `--r-sm` | `10px` | `:root` |
 | `--r-md` | `14px` | `:root` |
 | `--r-lg` | `18px` | `:root` |
-| `--r-xl` | `24px` | `:root` |
 | `--r-pill` | `999px` | `:root` |
 | `--radius` | `var(--r-lg)` | `:root` |
 
@@ -254,14 +250,24 @@ sombras negras más densas.
 | `--shadow` | `0 2px 6px rgba(0,0,0,.35),0 12px 26px -10px rgba(0,0,0,.50)` | `[data-theme="dark"]` |
 | `--shadow-lg` | `0 4px 10px rgba(15,32,27,.05),0 20px 44px -14px rgba(15,32,27,.20)` | `:root` |
 | `--shadow-lg` | `0 20px 46px -16px rgba(0,0,0,.60)` | `[data-theme="dark"]` |
-| `--shadow-xl` | `0 34px 80px -28px rgba(15,32,27,.32)` | `:root` |
-| `--shadow-xl` | `0 34px 80px -30px rgba(0,0,0,.70)` | `[data-theme="dark"]` |
 | `--ring` | `0 0 0 3px rgba(11,156,114,.30)` | `:root` |
 | `--ring` | `0 0 0 3px rgba(18,209,151,.35)` | `[data-theme="dark"]` |
 
 El anillo `--ring` se aplica como `box-shadow` en `:focus-visible`; los elementos interactivos
 (`a`, `button`, `input`, `select`, `textarea`, `summary`, `[tabindex]`) usan además
 `outline:3px solid var(--accent)` con `outline-offset:2px`.
+
+## Layout
+
+Dos tokens de layout que se ajustan por breakpoint.
+
+| Token | Valor | Origen |
+| --- | --- | --- |
+| `--maxw` | `1040px` | `:root` |
+| `--gutter` | `clamp(14px,3.2vw,24px)` | `:root` |
+
+`--maxw` es responsive: pasa a `1000px` en `≤1280px`, a `940px` en `≤1120px` y a `100%` en
+`≤980px`. En `≤560px` se fuerza `--maxw:100%` y `--gutter:14px`.
 
 ## Reglas de componente
 
@@ -270,7 +276,9 @@ Una línea de regla por componente. Los tokens citados son los de `assets/css/st
 
 - `.card` — Superficie base: fondo `var(--surface)`, borde `1px solid var(--line)`, radio `var(--radius)` (`--r-lg`, 18px) y sombra `var(--shadow)`.
 - `.btn` — Botón secundario: fondo `var(--surface)`, borde `1px solid var(--line)`, radio `var(--r-sm)` (10px), texto `var(--ink)` a 13.5px/600, sombra `var(--shadow-sm)`; en `:hover` el borde pasa a `var(--accent-line)` y el texto a `var(--accent-ink)`.
-- `.btn-pri` — Botón primario: fondo `var(--grad-accent)` (135°, `#0b9c72` → `#12b981` 52% → `#3ad0a0`), borde transparente, texto `#fff` a 13.5px/600, sombra `var(--shadow-sm)`; en `:hover` sube a `var(--shadow)`.
+- `.btn-pri` — Botón primario: fondo `var(--grad-accent)` (135°, `#0b9c72` → `#12b981` 52% → `#3ad0a0`; en oscuro `#0fa87c` → `#12d197` 55% → `#4ee8b8`) con un velo `linear-gradient(rgba(3,32,24,.50),rgba(3,32,24,.50))` encima para que el texto blanco supere 4.5:1, borde transparente, texto `#fff` a 13.5px/600, sombra `var(--shadow-sm)`; en `:hover` sube a `var(--shadow)`.
+- `.hero-deco` — Capa decorativa del hero: `position:absolute; inset:0` sin eventos de puntero, dos radiales con `--accent` (17 %) y `--accent-2` (13 %) y una retícula de 34px con `color-mix(in srgb, var(--ink) 6%, transparent)` que se difumina con `mask-image`; se oculta en `prefers-reduced-motion` y `forced-colors`.
+- `.hero-cta` — Fila de llamadas a la acción del hero: `display:flex; flex-wrap:wrap; gap:10px; margin-top:26px`; en `≤560px` ocupa el ancho completo.
 - `.qlab` — Chip / etiqueta de bloque: JetBrains Mono 10px/500, mayúsculas con letra `.09em`, relleno `2px 7px`, radio 5px; cada variante fija su color y su borde: `.l-en` (`--blue-ink` sobre `--slate-soft`), `.l-es` (`--slate-ink` sobre `--slate-soft`), `.l-an` (`--amber-ink` sobre `--amber-soft`) y `.l-wy` (`--amber-mid` sobre `--amber-soft`).
 - `.qb` — Tarjeta de pregunta: relleno `18px 20px`, fondo `var(--surface)`, borde `1px solid var(--line)`, radio 13px, sombra `var(--shadow-sm)`; en `:hover` el borde pasa a `var(--accent-line)`, el fondo se tiñe con `--accent-soft` y la sombra a `var(--shadow)`.
 - `.qen` / `.qes` — Bloques de enunciado: borde izquierdo de 3px (`--blue-ink` en `.qen`, `--slate-line` en `.qes`), radio `0 10px 10px 0`, fondo `var(--surface)`, texto `var(--ink)` a 15.5px/600 (`.qen`) y `var(--muted)` a 14.5px (`.qes`); la etiqueta interna la genera `::before` en JetBrains Mono 10px.
@@ -285,8 +293,8 @@ Una línea de regla por componente. Los tokens citados son los de `assets/css/st
 
 | Origen | Qué contiene |
 | --- | --- |
-| `assets/css/style.css` → `:root` | Tokens del tema claro (sección «1. Design tokens»): 52 variables. |
-| `assets/css/style.css` → `[data-theme="dark"]` | Tokens del tema oscuro (sección «1. Design tokens»): 37 variables redefinidas. |
+| `assets/css/style.css` → `:root` | Tokens del tema claro (sección «1. Design tokens»): 50 variables. |
+| `assets/css/style.css` → `[data-theme="dark"]` | Tokens del tema oscuro (sección «1. Design tokens»): 34 variables redefinidas. |
 | `assets/css/style.css` → `body`, `code`, `.mono` | Pilas tipográficas (`--font-sans`, `--font-mono`). |
 | `assets/css/style.css` → `@font-face` | Fuente local `Symbols Nerd Font` (`assets/fonts/SymbolsNerdFont-Regular.ttf`), solo para el icono de tema. |
 | `assets/css/style.css` → secciones «2. Reset» a «24. Pulido visual global» | Reglas de componente reproducidas en el tablero. |
@@ -309,3 +317,6 @@ puede mostrar ambos temas a la vez.
 | 2026-11-21 | Contraste de `--faint` (no modificado) | `--faint` sobre `--surface` mide 4.18:1 en tema claro (por debajo del 4.5:1 de AA) y 5.23:1 en tema oscuro. Se usa en texto de 10–11 px (`th`, `.modcard .mtag`, `.modcard .mmeta`, `.mstate.todo`). El CSS no se modifica en este encargo; queda registrado para decisión del responsable de diseño. |
 | 2026-11-21 | Tablero visual (`design/system.html`) | El tablero replica los tokens con las mismas variables CSS: los valores de las muestras y los ratios de contraste se calculan en vivo en el navegador. El cromo del tablero usa `--muted` (6,40:1) en sus textos pequeños para mantener AA, mientras que los componentes se reproducen sin retocar, de modo que el tablero refleja el sistema real (incluidos sus puntos débiles). |
 | 2026-11-21 | `--maxw` es responsive | `--maxw` pasa de `1040px` a `960px` (≤1200px), `920px` (≤1080px) y `100%` (≤980px). El valor de referencia documentado es `1040px`. |
+| 2026-12-22 | Reconciliación con el CSS vigente | El rediseño dejó el inventario en **50 variables** en `:root` y **34** en `[data-theme="dark"]` (37 y 30 de color). `--faint` claro pasa a `#5d706a`; `--surface-3`, `--amber`, `--shadow-xl` y `--r-xl` ya no existen en el CSS y se retiraron del documento y del tablero; se documentan `--gutter` (`clamp(14px,3.2vw,24px)`) y `--r-2xs` (6px). Las tablas de tokens, `system.html` y este documento vuelven a coincidir literalmente con `assets/css/style.css`. |
+| 2026-12-22 | `--maxw` y `--gutter` reales | `--maxw` pasa a `1000px` (≤1280px), `940px` (≤1120px) y `100%` (≤980px); en `≤560px` se fija `--maxw:100%` y `--gutter:14px`. Corrige la fila anterior, que citaba valores que el CSS no aplica. |
+| 2026-12-22 | Contraste resuelto (AA) | El velo de `.btn-pri` sube de `.45` a `.50`: texto blanco sobre cada parada del degradado = **5.39–7.79:1** en tema claro y **4.57–7.16:1** en oscuro (antes 4.03:1 quedaba por debajo de AA en oscuro). `--faint` sobre `--surface` mide **5.26:1** en claro y **5.23:1** en oscuro. El par de `--on-accent` que el tablero mide es sobre `--accent-ink` (su uso real en el CSS): **6.81:1** en claro y **10.41:1** en oscuro; ya no se lista `--on-accent` sobre `--accent`. |

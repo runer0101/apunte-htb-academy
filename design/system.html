@@ -19,7 +19,6 @@
   --bg:#f2f6f5;
   --surface:#ffffff;
   --surface-2:#f7faf9;
-  --surface-3:#edf3f1;
   --line:#dae4e1;
   --line-soft:#e9f0ee;
   --line-strong:#c2d2ce;
@@ -27,7 +26,7 @@
   /* texto */
   --ink:#0f1614;
   --muted:#4c5d58;
-  --faint:#6d807a;
+  --faint:#5d706a;
 
   /* acento (verde) */
   --accent:#0b9c72;
@@ -39,7 +38,6 @@
   --grad-accent:linear-gradient(135deg,#0b9c72,#12b981 52%,#3ad0a0);
 
   /* ámbar (avisos / trampas) */
-  --amber:#e08700;
   --amber-soft:rgba(224,135,0,.10);
   --amber-line:rgba(224,135,0,.30);
   --amber-ink:#7a4a06;
@@ -63,15 +61,14 @@
   --shadow-sm:0 1px 2px rgba(15,32,27,.06),0 1px 1px rgba(15,32,27,.04);
   --shadow:0 2px 4px rgba(15,32,27,.04),0 10px 22px -8px rgba(15,32,27,.12);
   --shadow-lg:0 4px 10px rgba(15,32,27,.05),0 20px 44px -14px rgba(15,32,27,.20);
-  --shadow-xl:0 34px 80px -28px rgba(15,32,27,.32);
   --ring:0 0 0 3px rgba(11,156,114,.30);
 
   /* escala de radios */
+  --r-2xs:6px;
   --r-xs:8px;
   --r-sm:10px;
   --r-md:14px;
   --r-lg:18px;
-  --r-xl:24px;
   --r-pill:999px;
   --radius:var(--r-lg);
 
@@ -80,13 +77,13 @@
   --l4:#10b981;--l3:#f59e0b;--l2:#f43f5e;--l1:#64748b;
 
   --maxw:1040px;
+  --gutter:clamp(14px,3.2vw,24px);
 }
 
 [data-theme="dark"],.theme-dark{
   --bg:#090c0e;
   --surface:#111619;
   --surface-2:#151b1f;
-  --surface-3:#1b2226;
   --line:#242e33;
   --line-soft:#1c2429;
   --line-strong:#2f3b40;
@@ -103,7 +100,6 @@
   --on-accent:#04231a;
   --grad-accent:linear-gradient(135deg,#0fa87c,#12d197 55%,#4ee8b8);
 
-  --amber:#f5a623;
   --amber-soft:rgba(245,166,35,.12);
   --amber-line:rgba(245,166,35,.28);
   --amber-ink:#fcd34d;
@@ -124,7 +120,6 @@
   --shadow-sm:0 1px 2px rgba(0,0,0,.40);
   --shadow:0 2px 6px rgba(0,0,0,.35),0 12px 26px -10px rgba(0,0,0,.50);
   --shadow-lg:0 20px 46px -16px rgba(0,0,0,.60);
-  --shadow-xl:0 34px 80px -30px rgba(0,0,0,.70);
   --ring:0 0 0 3px rgba(18,209,151,.35);
 }
 
@@ -292,6 +287,7 @@ section{padding-top:56px}
 .btn:active{transform:translateY(0)}
 .btn-pri{
   background:var(--grad-accent);border-color:transparent;color:#fff;box-shadow:var(--shadow-sm);
+  background-image:linear-gradient(rgba(3,32,24,.50),rgba(3,32,24,.50)),var(--grad-accent);
 }
 .btn-pri:hover{color:#fff;border-color:transparent;box-shadow:var(--shadow)}
 .qlab{
@@ -483,7 +479,7 @@ table.contrast td.num{font-family:'JetBrains Mono',monospace;text-align:right;wh
   <section id="colores">
     <div class="sec-h">
       <h2>Colores</h2>
-      <span class="n">39 tokens de color · 32 redefinidos en oscuro</span>
+      <span class="n">37 tokens de color · 30 redefinidos en oscuro</span>
     </div>
     <p class="sec-sub">Cada token se muestra con su valor resuelto en cada tema. Las muestras se
     pintan con <code>var(--token)</code>, de modo que la tabla refleja exactamente lo que aplica
@@ -601,11 +597,11 @@ table.contrast td.num{font-family:'JetBrains Mono',monospace;text-align:right;wh
     <p class="sec-sub">Escala declarada en <code>:root</code>. El tema oscuro no redefine ningún radio.
     <code>--radius</code> es el alias que usan las superficies (<code>--r-lg</code>, 18 px).</p>
     <div class="scale">
+      <div class="scale-row"><span class="lbl"><b>--r-2xs</b> · 6px</span><div><div class="rd-box" style="border-radius:var(--r-2xs)"></div></div></div>
       <div class="scale-row"><span class="lbl"><b>--r-xs</b> · 8px</span><div><div class="rd-box" style="border-radius:var(--r-xs)"></div></div></div>
       <div class="scale-row"><span class="lbl"><b>--r-sm</b> · 10px</span><div><div class="rd-box" style="border-radius:var(--r-sm)"></div></div></div>
       <div class="scale-row"><span class="lbl"><b>--r-md</b> · 14px</span><div><div class="rd-box" style="border-radius:var(--r-md)"></div></div></div>
       <div class="scale-row"><span class="lbl"><b>--r-lg</b> · 18px</span><div><div class="rd-box" style="border-radius:var(--r-lg)"></div></div></div>
-      <div class="scale-row"><span class="lbl"><b>--r-xl</b> · 24px</span><div><div class="rd-box" style="border-radius:var(--r-xl)"></div></div></div>
       <div class="scale-row"><span class="lbl"><b>--r-pill</b> · 999px</span><div><div class="rd-box" style="border-radius:var(--r-pill)"></div></div></div>
       <div class="scale-row"><span class="lbl"><b>--radius</b> · var(--r-lg)</span><div><div class="rd-box" style="border-radius:var(--radius)"></div></div></div>
     </div>
@@ -615,7 +611,7 @@ table.contrast td.num{font-family:'JetBrains Mono',monospace;text-align:right;wh
   <section id="sombras">
     <div class="sec-h">
       <h2>Sombras</h2>
-      <span class="n">4 sombras + anillo de foco</span>
+      <span class="n">3 sombras + anillo de foco</span>
     </div>
     <p class="sec-sub">Profundidad en dos capas (contacto + difuminado). Cada caja aplica el token tal
     cual; el tema oscuro usa sombras negras más densas.</p>
@@ -626,7 +622,6 @@ table.contrast td.num{font-family:'JetBrains Mono',monospace;text-align:right;wh
           <div class="scale-row"><span class="lbl"><b>--shadow-sm</b></span><div><div class="sh-box" style="box-shadow:var(--shadow-sm)"></div></div></div>
           <div class="scale-row"><span class="lbl"><b>--shadow</b></span><div><div class="sh-box" style="box-shadow:var(--shadow)"></div></div></div>
           <div class="scale-row"><span class="lbl"><b>--shadow-lg</b></span><div><div class="sh-box" style="box-shadow:var(--shadow-lg)"></div></div></div>
-          <div class="scale-row"><span class="lbl"><b>--shadow-xl</b></span><div><div class="sh-box" style="box-shadow:var(--shadow-xl)"></div></div></div>
           <div class="scale-row"><span class="lbl"><b>--ring</b></span><div><div class="sh-box" style="box-shadow:var(--ring)"></div></div></div>
         </div>
       </div>
@@ -636,7 +631,6 @@ table.contrast td.num{font-family:'JetBrains Mono',monospace;text-align:right;wh
           <div class="scale-row"><span class="lbl"><b>--shadow-sm</b></span><div><div class="sh-box" style="box-shadow:var(--shadow-sm)"></div></div></div>
           <div class="scale-row"><span class="lbl"><b>--shadow</b></span><div><div class="sh-box" style="box-shadow:var(--shadow)"></div></div></div>
           <div class="scale-row"><span class="lbl"><b>--shadow-lg</b></span><div><div class="sh-box" style="box-shadow:var(--shadow-lg)"></div></div></div>
-          <div class="scale-row"><span class="lbl"><b>--shadow-xl</b></span><div><div class="sh-box" style="box-shadow:var(--shadow-xl)"></div></div></div>
           <div class="scale-row"><span class="lbl"><b>--ring</b></span><div><div class="sh-box" style="box-shadow:var(--ring)"></div></div></div>
         </div>
       </div>
@@ -697,9 +691,10 @@ table.contrast td.num{font-family:'JetBrains Mono',monospace;text-align:right;wh
     </div>
     <p class="motion-note" style="margin-top:18px">Nota: el cromo del propio tablero usa <code class="inline-code">--muted</code>
     para sus textos pequeños (6,40:1 en tema claro), mientras que los <b>componentes se replican
-    literalmente</b> tal como están en <code class="inline-code">assets/css/style.css</code>: por eso
-    <code class="inline-code">--faint</code> (10–11 px) queda por debajo de AA en tema claro
-    (4,18:1 sobre <code class="inline-code">--surface</code>) y los valores se muestran sin retocar.</p>
+    literalmente</b> tal como están en <code class="inline-code">assets/css/style.css</code>. Con los
+    tokens vigentes, <code class="inline-code">--faint</code> sobre <code class="inline-code">--surface</code>
+    mide 5,26:1 en tema claro y 5,23:1 en oscuro (AA), y el velo de <code class="inline-code">.btn-pri</code>
+    deja el texto blanco entre 5,39:1 y 7,79:1 en claro y entre 4,57:1 y 7,16:1 en oscuro.</p>
   </section>
 
 </div>
@@ -710,11 +705,11 @@ table.contrast td.num{font-family:'JetBrains Mono',monospace;text-align:right;wh
 
   /* ---------- tokens de color que se muestrean ---------- */
   var GROUPS = [
-    {title:"Superficies", tokens:["--bg","--surface","--surface-2","--surface-3"]},
+    {title:"Superficies", tokens:["--bg","--surface","--surface-2"]},
     {title:"Líneas y bordes", tokens:["--line","--line-soft","--line-strong"]},
     {title:"Texto", tokens:["--ink","--muted","--faint"]},
     {title:"Acento (verde)", tokens:["--accent","--accent-2","--accent-ink","--on-accent","--accent-soft","--accent-line","--grad-accent"]},
-    {title:"Ámbar (avisos y trampas)", tokens:["--amber","--amber-ink","--amber-mid","--amber-soft","--amber-line"]},
+    {title:"Ámbar (avisos y trampas)", tokens:["--amber-ink","--amber-mid","--amber-soft","--amber-line"]},
     {title:"Rosa (malicioso / incorrecto)", tokens:["--rose","--rose-ink","--rose-soft","--rose-line"]},
     {title:"Azul y slate (auxiliares)", tokens:["--blue-ink","--slate-ink","--slate-soft","--slate-line"]},
     {title:"Bloques de código", tokens:["--code-bg","--code-bg-2"]},
@@ -812,7 +807,7 @@ table.contrast td.num{font-family:'JetBrains Mono',monospace;text-align:right;wh
              '<button type="button" class="btn btn-pri">Continuar al siguiente módulo</button>' +
              '<button type="button" class="btn btn-pri" disabled aria-disabled="true">Bloqueado</button>' +
            '</div>' +
-           '<div class="demo-note">fondo var(--grad-accent) · texto #fff · 13.5px/600 · radio --r-sm</div>'
+           '<div class="demo-note">fondo var(--grad-accent) con velo rgba(3,32,24,.50) · texto #fff · 13.5px/600 · radio --r-sm</div>'
     },
     {
       title:"Botón secundario", sel:".btn",
@@ -923,7 +918,7 @@ table.contrast td.num{font-family:'JetBrains Mono',monospace;text-align:right;wh
     {label:"Incorrecto / malicioso", fg:"--rose-ink", bg:"--surface"},
     {label:"Etiqueta azul", fg:"--blue-ink", bg:"--surface"},
     {label:"Etiqueta slate", fg:"--slate-ink", bg:"--surface"},
-    {label:"Botón primario (texto sobre acento)", fg:"--on-accent", bg:"--accent"}
+    {label:"Texto sobre acento (--on-accent / --accent-ink)", fg:"--on-accent", bg:"--accent-ink"}
   ];
 
   function renderContrast(host, scope){
@@ -941,11 +936,12 @@ table.contrast td.num{font-family:'JetBrains Mono',monospace;text-align:right;wh
     var grad = probe(scope, "--grad-accent").image || "";
     var stops = grad.match(/rgba?\([^)]+\)/g) || [];
     if(stops.length){
-      /* el texto de .btn-pri es #fff en ambos temas (regla literal del CSS) */
+      /* el texto de .btn-pri es #fff y el fondo lleva el velo rgba(3,32,24,.50) del CSS */
       var btnText = parseColor("rgb(255,255,255)");
+      var veil = parseColor("rgba(3,32,24,.50)");
       var min = null, max = null;
       stops.forEach(function(s){
-        var r = ratio(btnText, parseColor(s));
+        var r = ratio(btnText, composite(veil, parseColor(s)));
         if(min === null || r < min) min = r;
         if(max === null || r > max) max = r;
       });
