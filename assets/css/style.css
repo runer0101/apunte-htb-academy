@@ -270,8 +270,8 @@ h2::before{
 .btn:active{transform:translateY(0)}
 .btn-pri{
   background:var(--grad-accent);
-  /* velo oscuro sobre el degradado: el texto blanco necesita 4.5:1 real */
-  background-image:linear-gradient(rgba(3,32,24,.45),rgba(3,32,24,.45)),var(--grad-accent);
+  /* velo oscuro sobre el degradado: el texto blanco necesita 4.5:1 real en ambos temas */
+  background-image:linear-gradient(rgba(3,32,24,.50),rgba(3,32,24,.50)),var(--grad-accent);
   border-color:transparent;color:#fff;box-shadow:var(--shadow-sm);
 }
 .btn-pri:hover{color:#fff;border-color:transparent;box-shadow:var(--shadow)}
