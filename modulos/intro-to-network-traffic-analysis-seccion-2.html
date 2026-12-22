@@ -34,33 +34,12 @@
 </head>
 
 <body data-module="nta" data-question-offset="0">
-<header class="topbar">
-  <div class="topbar-in">
-    <span class="brand">
-      <span class="mi" aria-hidden="true">layers</span>
-      HTB Academy <span class="bs">NTA</span>
-    </span>
-
-    <nav class="navlinks" id="navlinks" aria-label="Secciones">
-      <a href="intro-to-network-traffic-analysis-seccion-1.html">Sección 1</a>
-      <a href="intro-to-network-traffic-analysis-seccion-2.html" aria-current="page">Sección 2</a>
-      <a href="intro-to-network-traffic-analysis-seccion-3.html">Sección 3</a>
-      <a href="intro-to-network-traffic-analysis-seccion-4.html">Sección 4</a>
-      <a href="intro-to-network-traffic-analysis-seccion-5.html">Sección 5</a><a href="intro-to-network-traffic-analysis-seccion-6.html">Sección 6</a><a href="intro-to-network-traffic-analysis-seccion-7.html">Sección 7</a>
-    </nav>
-
-    <div class="tools">
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">
-        <span class="mi" aria-hidden="true">menu</span>
-      </button>
-      <button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html"><span class="mi" aria-hidden="true">layers</span>
+      HTB Academy <span class="bs">NTA</span></a><div class="tools"><a class="iconbtn topbar-home" href="../index.html" title="Todos los módulos" aria-label="Todos los módulos"><span class="mi" aria-hidden="true">grid_view</span><span class="theme-label">Módulos</span></a><button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
         <span class="theme-icon" aria-hidden="true">
         </span>
         <span class="theme-label">Oscuro</span>
-      </button>
-    </div>
-  </div>
-</header>
+      </button></div></div></header>
 
 <main class="wrap" id="contenido">
   <!-- ============ Portada ============ -->
@@ -79,11 +58,11 @@
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">task_alt</span>
-        <b>4</b> secciones documentadas
+        <b>15</b> secciones documentadas
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">help</span>
-        <b>17</b> preguntas con explicación
+        <b>58</b> preguntas con explicación
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">translate</span>
@@ -273,7 +252,7 @@
       <div class="hsrow"><span class="side">Cliente</span><span class="fl"><span class="flag">ACK</span></span><span class="exp">Acusa recibo de que la sesión está completa y cierra.</span></div>
     </div>
     <div class="hsnote" style="border:1px solid var(--line);border-radius:0 0 16px 16px;margin-top:-1px">
-      <b>Patrón esperado antes de la terminación: FIN, ACK → FIN, ACK → ACK.</b> En la forma rigurosa son cuatro paquetes (el ACK del servidor y su FIN viajan separados), pero en la práctica el servidor los fusiona en uno solo, y por eso ves <b>tres</b>. El módulo lo confirma: una salida con este patrón se considera una conexión terminada adecuadamente.<br><br>
+      <b>Patrón esperado antes de la terminación: FIN, ACK → ACK → FIN, ACK → ACK.</b> La secuencia normal de cierre tiene <b>cuatro</b> segmentos: cada extremo envía su FIN y el otro lo confirma con un ACK (RFC 9293). Solo se ven <b>tres</b> cuando un extremo combina su FIN con el ACK anterior. Una salida con este patrón se considera una conexión terminada adecuadamente.<br><br>
       <b>Para tu análisis:</b> un FIN sin el ACK correspondiente, o una sesión que termina a mitad de transferencia, es un indicador. Un RST abrupto (sin FIN) es aún más sospechoso.
     </div>
   </section>

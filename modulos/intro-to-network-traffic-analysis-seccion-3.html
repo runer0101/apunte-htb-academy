@@ -34,33 +34,12 @@
 </head>
 
 <body data-module="nta" data-question-offset="9">
-<header class="topbar">
-  <div class="topbar-in">
-    <span class="brand">
-      <span class="mi" aria-hidden="true">layers</span>
-      HTB Academy <span class="bs">NTA</span>
-    </span>
-
-    <nav class="navlinks" id="navlinks" aria-label="Secciones">
-      <a href="intro-to-network-traffic-analysis-seccion-1.html">Sección 1</a>
-      <a href="intro-to-network-traffic-analysis-seccion-2.html">Sección 2</a>
-      <a href="intro-to-network-traffic-analysis-seccion-3.html" aria-current="page">Sección 3</a>
-      <a href="intro-to-network-traffic-analysis-seccion-4.html">Sección 4</a>
-      <a href="intro-to-network-traffic-analysis-seccion-5.html">Sección 5</a><a href="intro-to-network-traffic-analysis-seccion-6.html">Sección 6</a><a href="intro-to-network-traffic-analysis-seccion-7.html">Sección 7</a>
-    </nav>
-
-    <div class="tools">
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">
-        <span class="mi" aria-hidden="true">menu</span>
-      </button>
-      <button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html"><span class="mi" aria-hidden="true">layers</span>
+      HTB Academy <span class="bs">NTA</span></a><div class="tools"><a class="iconbtn topbar-home" href="../index.html" title="Todos los módulos" aria-label="Todos los módulos"><span class="mi" aria-hidden="true">grid_view</span><span class="theme-label">Módulos</span></a><button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
         <span class="theme-icon" aria-hidden="true">
         </span>
         <span class="theme-label">Oscuro</span>
-      </button>
-    </div>
-  </div>
-</header>
+      </button></div></div></header>
 
 <main class="wrap" id="contenido">
   <!-- ============ Portada ============ -->
@@ -79,11 +58,11 @@
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">task_alt</span>
-        <b>4</b> secciones documentadas
+        <b>15</b> secciones documentadas
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">help</span>
-        <b>17</b> preguntas con explicación
+        <b>58</b> preguntas con explicación
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">translate</span>
@@ -117,7 +96,7 @@
   <section>
     <h2>HTTP</h2>
     <p class="sub">Protocolo de capa de aplicación <b>sin estado (stateless)</b> en uso desde 1990. Permite transferir datos <b>en texto plano</b> entre cliente y servidor a través de TCP. El cliente pide un recurso, se establece la sesión, y el servidor responde con HTML, imágenes, hipervínculos o vídeo.</p>
-    <p class="sub">Usa los puertos <b>80</b> o <b>8000</b> sobre TCP en operaciones normales. En circunstancias excepcionales puede usar puertos alternativos o, incluso, UDP.</p>
+    <p class="sub">Usa el puerto <b>80/TCP</b>, con <b>8080/TCP</b> (<code>http-alt</code>) como alternativo registrado. En circunstancias excepcionales puede usar puertos alternativos o, incluso, UDP.</p>
 
     <div class="card">
       <table>
@@ -150,7 +129,7 @@
         <div class="pn">80</div>
         <div class="pt">HTTP — texto plano</div>
         <div class="pd">Todo lo que envías es legible: usuario, contraseña, sesión, búsqueda. Cualquiera en el camino lo ve.</div>
-        <div class="alt">alternativo: 8000</div>
+        <div class="alt">alternativo: 8080</div>
       </div>
       <div class="pcard safe">
         <div class="pn">443</div>
@@ -164,13 +143,13 @@
     <p class="sub">Primero el cliente establece sesión TCP con el <b>puerto 443</b> — eso le dice al servidor que quiere usar HTTPS. Luego empieza el handshake de TLS. Cuando la sesión está establecida, los datos viajan dentro de TLS.</p>
     <div class="card nest">
       <div class="nbox n-tls">TLS Application Data<small>El HTTP real: el GET, el POST, el contenido. Aquí ya no puedes leer nada.</small></div>
-      <div class="nbox n-hs">Handshake de TLS — ClientHello, certificados x.509, master secret<small>Antes de cifrar datos, ambos acuerdan parámetros y se autentican. El master secret son 48 bytes compartidos.</small></div>
+      <div class="nbox n-hs">Handshake de TLS — ClientHello, certificados x.509, master secret<small>Antes de cifrar datos, ambos acuerdan parámetros y se autentican. En TLS 1.2 y anteriores el master secret son 48 bytes compartidos; TLS 1.3 eliminó el intercambio RSA estático y usa un esquema de claves HKDF.</small></div>
       <div class="nbox n-tcp">Segmento TCP con sus números de secuencia y ACK<small>TLS sigue usando TCP como transporte. Por eso <b>todavía verás los ACK del flujo por el puerto 443</b> — el cifrado no oculta el handshake TCP.</small></div>
       <div class="nbox n-mac">Trama Ethernet con MACs<small>La capa 2 sigue igual: el cifrado de TLS no cambia nada por debajo.</small></div>
     </div>
 
     <div class="sub" style="margin-top:22px"><b>El handshake de TLS resumido:</b> (1) se intercambian saludos para acordar parámetros; (2) se intercambian los parámetros criptográficos para establecer el <b>secreto pre-maestro</b>; (3) se intercambian <b>certificados x.509</b> que permiten la autenticación; (4) se genera un <b>secreto maestro</b> a partir del pre-maestro y los valores aleatorios; (5) ambos emiten los parámetros de seguridad a la capa de registro; (6) <b>verifican que el otro calculó los mismos parámetros</b> y que nadie manipuló el handshake.</div>
-    <p class="sub">Los parámetros que se acuerdan incluyen: identificador de sesión, certificado x509 del par, algoritmo de compresión, cipher spec, si la sesión es reanudable, y el <b>master secret de 48 bytes</b>.</p>
+    <p class="sub">Los parámetros que se acuerdan incluyen: identificador de sesión, certificado x509 del par, algoritmo de compresión, cipher spec, si la sesión es reanudable, y, en <b>TLS 1.2 y anteriores</b>, el <b>master secret de 48 bytes</b> (TLS 1.3 ya no usa el master secret: emplea un esquema de claves HKDF).</p>
   </section>
 
   <!-- ---------- 3.3 FTP ---------- -->
@@ -191,7 +170,7 @@
     </div>
 
     <h2 style="margin-top:34px">Activo vs pasivo — la diferencia que importa</h2>
-    <p class="sub">FTP admite autenticación de usuario y también <b>acceso anónimo</b> si está configurado. Los dos modos no cambian los puertos, cambian <b>quién inicia la conexión de datos</b>.</p>
+    <p class="sub">FTP admite autenticación de usuario y también <b>acceso anónimo</b> si está configurado. Ambos modos usan el <b>21/TCP</b> para el control, pero el puerto de datos cambia: en modo activo el servidor conecta desde su puerto <b>20/TCP</b>, y en modo pasivo el cliente pide al servidor un puerto dinámico. La diferencia real es <b>quién inicia la conexión de datos</b>.</p>
     <div class="modes">
       <div class="mode">
         <div class="mode-h"><span class="t">Activo</span><span class="def">Por defecto</span></div>
@@ -350,7 +329,7 @@
         </div>
         <div class="why-wrap">
           <span class="qlab l-wy">Por qué</span>
-          <div class="why">HTTP usa el puerto <b>80</b>, y el <b>8000</b> como puerto alternativo no estándar.<br><br>El puerto que más verás en el mundo es el <b>443</b>, pero ese es de HTTPS, no de HTTP. Es la confusión más frecuente del capítulo: si te piden el puerto de HTTP y respondes 443, en realidad estás respondiendo la pregunta de HTTPS.</div>
+          <div class="why">HTTP usa el puerto <b>80</b>, y el <b>8080</b> es su puerto alternativo registrado (<code>http-alt</code>).<br><br>El puerto que más verás en el mundo es el <b>443</b>, pero ese es de HTTPS, no de HTTP. Es la confusión más frecuente del capítulo: si te piden el puerto de HTTP y respondes 443, en realidad estás respondiendo la pregunta de HTTPS.</div>
         </div>
       </div>
 

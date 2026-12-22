@@ -34,33 +34,12 @@
 </head>
 
 <body data-module="nta" data-question-offset="0">
-<header class="topbar">
-  <div class="topbar-in">
-    <span class="brand">
-      <span class="mi" aria-hidden="true">layers</span>
-      HTB Academy <span class="bs">NTA</span>
-    </span>
-
-    <nav class="navlinks" id="navlinks" aria-label="Secciones">
-      <a href="intro-to-network-traffic-analysis-seccion-1.html" aria-current="page">Sección 1</a>
-      <a href="intro-to-network-traffic-analysis-seccion-2.html">Sección 2</a>
-      <a href="intro-to-network-traffic-analysis-seccion-3.html">Sección 3</a>
-      <a href="intro-to-network-traffic-analysis-seccion-4.html">Sección 4</a>
-      <a href="intro-to-network-traffic-analysis-seccion-5.html">Sección 5</a><a href="intro-to-network-traffic-analysis-seccion-6.html">Sección 6</a><a href="intro-to-network-traffic-analysis-seccion-7.html">Sección 7</a>
-    </nav>
-
-    <div class="tools">
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú">
-        <span class="mi" aria-hidden="true">menu</span>
-      </button>
-      <button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../index.html"><span class="mi" aria-hidden="true">layers</span>
+      HTB Academy <span class="bs">NTA</span></a><div class="tools"><a class="iconbtn topbar-home" href="../index.html" title="Todos los módulos" aria-label="Todos los módulos"><span class="mi" aria-hidden="true">grid_view</span><span class="theme-label">Módulos</span></a><button class="iconbtn theme-toggle" data-theme-toggle title="Activar tema oscuro" aria-label="Activar tema oscuro">
         <span class="theme-icon" aria-hidden="true">
         </span>
         <span class="theme-label">Oscuro</span>
-      </button>
-    </div>
-  </div>
-</header>
+      </button></div></div></header>
 
 <main class="wrap" id="contenido">
   <!-- ============ Portada ============ -->
@@ -79,11 +58,11 @@
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">task_alt</span>
-        <b>4</b> secciones documentadas
+        <b>15</b> secciones documentadas
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">help</span>
-        <b>17</b> preguntas con explicación
+        <b>58</b> preguntas con explicación
       </span>
       <span class="pill">
         <span class="mi" aria-hidden="true">translate</span>
@@ -315,7 +294,7 @@
       </div>
 
       <div class="annot" style="margin-top:24px">
-        <div class="an"><b>Solo escaneos</b><p><code>'tcp[tcpflags] &amp; tcp-syn != 0 and tcp[tcpflags] &amp; tcp-ack == 0'</code> — intentos de conexión sin respuesta. Es así como ves un portscan en marcha.</p></div>
+        <div class="an"><b>Solo escaneos</b><p><code>'tcp[tcpflags] &amp; tcp-syn != 0 and tcp[tcpflags] &amp; tcp-ack == 0'</code> — paquetes SYN sin ACK: el inicio de una conexión (el filtro no comprueba si hubo respuesta). Es así como ves un portscan en marcha.</p></div>
         <div class="an"><b>Todo el tráfico de una subred</b><p><code>'net 10.0.0.0/24'</code> — o con <code>src net</code> / <code>dst net</code> para separar salida de entrada.</p></div>
         <div class="an"><b>Quitar el ruido</b><p><code>'not arp'</code> o <code>'not broadcast'</code> — es el paso 2 del flujo de trabajo.</p></div>
         <div class="an"><b>Rango de puertos</b><p><code>'portrange 8000-8100'</code> — útil para buscar puertos no estándar.</p></div>
