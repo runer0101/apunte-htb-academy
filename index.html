@@ -10,8 +10,8 @@
 <meta name="description" content="Apuntes en español de los módulos de HTB Academy. Cada pregunta del quiz en inglés, con su traducción al español, la respuesta y la explicación de por qué es correcta.">
 <meta name="author" content="apunte-htb-academy">
 <meta name="keywords" content="HTB Academy, apuntes, study notes, examen HTB, networking, ciberseguridad, pentesting, NTA, español">
-<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f6f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090c0e" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://runer0101.github.io/apunte-htb-academy/">
 
 <meta property="og:type" content="website">
@@ -67,6 +67,7 @@
 
   <!-- ============ Portada ============ -->
   <div class="hero">
+    <span class="hero-deco" aria-hidden="true"></span>
     <div class="eyebrow">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
       Cuaderno de estudio · HTB Academy
@@ -74,12 +75,32 @@
     <h1>Apuntes de HTB Academy</h1>
     <p class="lede">Todos los módulos, divididos en sus 15 secciones. Cada pregunta del quiz aparece <b>en inglés</b>, con su <b>traducción</b>, la <b>respuesta</b> y la <b>explicación de por qué</b> esa respuesta es la correcta.</p>
 
+    <div class="hero-cta">
+      <a class="btn btn-pri" href="#modulos">Explorar los módulos <span class="link-arrow icon-next" aria-hidden="true"></span></a>
+      <a class="btn" href="#metodo">Cómo estudiar</a>
+    </div>
+
     <div class="gprog">
-      <div><div class="gv">4</div><div class="gl">módulos</div></div>
-      <div><div class="gv">60</div><div class="gl">secciones en total</div></div>
-      <div><div class="gv" style="color:var(--accent-ink)">45</div><div class="gl">secciones documentadas</div></div>
-      <div><div class="gv" style="color:var(--accent-ink)">148</div><div class="gl">preguntas respondidas</div></div>
-      <div><div class="gv">75 %</div><div class="gl">progreso global</div></div>
+      <div>
+        <span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>
+        <div class="gv">4</div><div class="gl">módulos</div>
+      </div>
+      <div>
+        <span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/><path d="M9 9v11"/></svg></span>
+        <div class="gv">60</div><div class="gl">secciones en total</div>
+      </div>
+      <div>
+        <span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="m2 6 1.6 1.6L6.5 4.5"/><path d="m2 12 1.6 1.6L6.5 10.5"/><path d="m2 18 1.6 1.6L6.5 16.5"/></svg></span>
+        <div class="gv hi">45</div><div class="gl">secciones documentadas</div>
+      </div>
+      <div>
+        <span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.6 2.6 0 0 1 5 .9c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.6h.01"/></svg></span>
+        <div class="gv hi">148</div><div class="gl">preguntas respondidas</div>
+      </div>
+      <div>
+        <span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18a9 9 0 1 1 17 0"/><path d="m12 14 3.6-3.6"/><path d="M12 18h.01"/></svg></span>
+        <div class="gv">75 %</div><div class="gl">progreso global</div>
+      </div>
     </div>
   </div>
 
@@ -92,6 +113,7 @@
 
       <!-- NTA -->
       <a class="modcard" href="modulos/intro-to-network-traffic-analysis-seccion-1.html">
+        <span class="mcover" data-hue="nta" aria-hidden="true"></span>
         <div class="mtop">
           <span class="mtag">NTA</span>
           <span class="mstate ok">Completado</span>
@@ -108,6 +130,7 @@
 
       <!-- Introduction to Cyber Security -->
       <a class="modcard" href="modulos/intro-to-cyber-security-seccion-1.html">
+        <span class="mcover" data-hue="ics" aria-hidden="true"></span>
         <div class="mtop">
           <span class="mtag">ICS</span>
           <span class="mstate ok">Completado</span>
@@ -124,6 +147,7 @@
 
       <!-- Introduction to Networking -->
       <a class="modcard" href="modulos/intro-to-networking-seccion-1.html">
+        <span class="mcover" data-hue="net" aria-hidden="true"></span>
         <div class="mtop">
           <span class="mtag">NET</span>
           <span class="mstate ok">Completado</span>
@@ -140,6 +164,7 @@
 
       <!-- Penetration Testing -->
       <div class="modcard todo-file">
+        <span class="mcover" data-hue="todo" aria-hidden="true"></span>
         <div class="mtop">
           <span class="mtag">PT</span>
           <span class="mstate todo">Pendiente</span>

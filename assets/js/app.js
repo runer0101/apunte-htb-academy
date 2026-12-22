@@ -32,7 +32,7 @@
     apply(theme, persist) {
       document.documentElement.setAttribute('data-theme', theme);
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c0e11' : '#fafafa');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#090c0e' : '#f2f6f5');
       const nextTheme = theme === 'dark' ? 'claro' : 'oscuro';
       document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
         btn.setAttribute('aria-label', `Activar tema ${nextTheme}`);
