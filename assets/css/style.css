@@ -213,7 +213,7 @@ html{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin}
 .tools{display:flex;gap:8px;align-items:center;margin-left:auto}
 .navlinks+.tools{margin-left:0}
 .iconbtn{
-  min-width:clamp(34px,5vw,36px);height:36px;
+  min-width:clamp(34px,5vw,36px);height:36px;padding:0 11px;
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);
   color:var(--muted);cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s,box-shadow .18s;flex:none;
@@ -229,14 +229,14 @@ html{scrollbar-color:var(--line-strong) transparent;scrollbar-width:thin}
 .theme-label{font-size:11.5px;font-weight:600;letter-spacing:.02em}
 
 /* botón de menú móvil (oculto en escritorio) */
-.menu-toggle{display:none;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:var(--r-xs);background:var(--surface);color:var(--muted);cursor:pointer;flex:none}
+.menu-toggle{display:none;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:var(--r-xs);background:var(--surface);color:var(--muted);cursor:pointer;flex:none}
 .menu-toggle svg{width:18px;height:18px}
 .menu-toggle:hover{border-color:var(--accent-line);color:var(--accent-ink)}
 
 /* ---------- 4. Layout ---------- */
 .wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(38px,6vw,64px) var(--gutter) clamp(64px,8vw,96px)}
 section{margin-top:clamp(40px,5.6vw,64px);scroll-margin-top:80px}
-section:first-of-type{margin-top:0}
+.layout section:first-of-type{margin-top:0}
 h2{
   position:relative;padding-left:17px;
   font-size:clamp(16.5px,1.9vw,19.5px);font-weight:600;letter-spacing:-.014em;line-height:1.3;
@@ -307,13 +307,13 @@ h1{
 }
 .hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
 .pill{
-  display:inline-flex;align-items:center;gap:7px;
-  font-size:clamp(12px,1.7vw,12.5px);color:var(--muted);
+  display:inline-block;
+  font-size:clamp(12px,1.7vw,12.5px);color:var(--muted);line-height:1.5;
   background:var(--surface);border:1px solid var(--line);
   padding:6px 13px;border-radius:var(--r-pill);white-space:nowrap;
 }
 .pill b{color:var(--ink);font-weight:600}
-.pill svg{width:13px;height:13px;color:var(--accent);flex:none}
+.pill svg{width:13px;height:13px;margin-right:7px;vertical-align:-2px;color:var(--accent)}
 
 /* capa decorativa del hero (radiales + retícula) */
 .hero-deco{
@@ -1114,7 +1114,7 @@ footer{margin-top:80px;padding-top:26px;border-top:1px solid var(--line)}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 
 /* ---------- 22. Layout con sidebar (páginas de módulo) ---------- */
-.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;align-items:start}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:44px;align-items:start;margin-top:clamp(30px,4vw,44px)}
 .sidenav{
   position:sticky;top:78px;align-self:start;
   max-height:calc(100vh - 92px);overflow-y:auto;overscroll-behavior:contain;
@@ -1202,7 +1202,7 @@ footer{margin-top:80px;padding-top:26px;border-top:1px solid var(--line)}
 
 /* barra de progreso global */
 .gprog{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
   background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;margin-top:28px;
 }
 .gprog>div{background:var(--surface);padding:17px 19px}
@@ -1374,7 +1374,9 @@ body.quiz .qb.rev{border-color:var(--accent-line);background:var(--surface)}
   .navlinks{display:none}
   .menu-toggle{display:inline-flex}
   .sidenav ol{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-  .gprog{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+  .gprog{grid-template-columns:repeat(6,1fr)}
+  .gprog>div{grid-column:span 2}
+  .gprog>div:nth-child(4),.gprog>div:nth-child(5){grid-column:span 3}
   /* una sola columna para los bloques de comandos en pantallas medianas */
   .command-flow,.command-cards{grid-template-columns:1fr}
   .tcp-line-parts{grid-template-columns:repeat(3,1fr)}
@@ -1475,6 +1477,8 @@ body.quiz .qb.rev{border-color:var(--accent-line);background:var(--surface)}
   .eyebrow{font-size:10.5px;margin-bottom:12px}
   .wrap{padding:28px 14px 56px}
   .gprog{grid-template-columns:repeat(2,1fr)}
+  .gprog>div,.gprog>div:nth-child(4),.gprog>div:nth-child(5){grid-column:auto}
+  .gprog>div:last-child{grid-column:1 / -1}
   .gprog>div{padding:13px 15px}
   .gprog .gi{width:28px;height:28px;margin-bottom:9px}
   .gprog .gv{font-size:18px}
